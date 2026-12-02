@@ -1,0 +1,4 @@
+/app/
+/.codex-app-*/
+/__pycache__/
+/app-changes.patch.tmp

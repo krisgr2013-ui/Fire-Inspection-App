@@ -1,0 +1,1707 @@
+{
+ "version": "29.8.90",
+ "revision": 80,
+ "files": [
+  {
+   "url": "/assets/f/79282b46a709/agreement-margin.js",
+   "files": [
+    "agreement-margin.js",
+    "assets/f/79282b46a709/agreement-margin.js"
+   ],
+   "sha256": "79282b46a70957bd43812676c20c6d0802d85113643958647170c1703072a05d"
+  },
+  {
+   "url": "/assets/f/64c101f302fa/agreement-terms.js",
+   "files": [
+    "agreement-terms.js",
+    "assets/f/64c101f302fa/agreement-terms.js"
+   ],
+   "sha256": "64c101f302fa74e7f0207817afab44a28d464cb65b28147e46fdf19dc6526a9d"
+  },
+  {
+   "url": "/app?signin=1",
+   "files": [
+    "app.html",
+    "index.html",
+    "live.html"
+   ],
+   "sha256": "aa55256f99bce61c2be1a7d50dc39408b19585702185d6a71dc7c37987b07f93",
+   "transform": "html"
+  },
+  {
+   "url": "/assets/f/d2a29402dd89/app.js",
+   "files": [
+    "app.js",
+    "assets/f/d2a29402dd89/app.js"
+   ],
+   "sha256": "d2a29402dd89f53a5a48057f2683045bc29bc5b3b6ba68da240e2a362aee5bc2"
+  },
+  {
+   "url": "/assets/f/969c6417651f/appearance.css",
+   "files": [
+    "appearance.css",
+    "assets/f/969c6417651f/appearance.css"
+   ],
+   "sha256": "969c6417651f8c073e78e2b73d4ff720eb94f29bcb5cae98ff9772a0cf796be1"
+  },
+  {
+   "url": "/assets/f/fb93b980e28e/appearance.js",
+   "files": [
+    "appearance.js",
+    "assets/f/fb93b980e28e/appearance.js"
+   ],
+   "sha256": "fb93b980e28ee4e35c299783f8ce58f3a5072c6708a6bb398c57cfcd918d7d85"
+  },
+  {
+   "url": "/assets/f/7193c560815f/assessed-training.js",
+   "files": [
+    "assessed-training.js",
+    "assets/f/7193c560815f/assessed-training.js"
+   ],
+   "sha256": "7193c560815f74440b0fa39dafadd2de2af3ef0e600e8285276e06374b2dd111"
+  },
+  {
+   "url": "/assets/f/02bb93e21509/config.js",
+   "files": [
+    "assets/f/02bb93e21509/config.js",
+    "config.js"
+   ],
+   "sha256": "02bb93e21509a8fad55cfc7125c566e440c43571395f93fd96dcbfe6564ccec3"
+  },
+  {
+   "url": "/assets/f/040edcd9520b/screen-view.css",
+   "files": [
+    "assets/f/040edcd9520b/screen-view.css",
+    "screen-view.css"
+   ],
+   "sha256": "040edcd9520bef426bfa2d01a5e814fea7cd05c18cbe72699027ac1780f41a19"
+  },
+  {
+   "url": "/assets/f/0613091d158a/smart-assistant.css",
+   "files": [
+    "assets/f/0613091d158a/smart-assistant.css",
+    "smart-assistant.css"
+   ],
+   "sha256": "0613091d158afcef7b8b4c8ef0d45f2bc63f381904958985171abcf994786547"
+  },
+  {
+   "url": "/assets/f/0fe6e65d5fd5/company-archive.js",
+   "files": [
+    "assets/f/0fe6e65d5fd5/company-archive.js",
+    "company-archive.js"
+   ],
+   "sha256": "0fe6e65d5fd50dcaa24e9cb3655031458c1ac2cbe1e54053ae51122dc7e5b8c8"
+  },
+  {
+   "url": "/assets/f/11af732d4e3f/styles.css",
+   "files": [
+    "assets/f/11af732d4e3f/styles.css"
+   ],
+   "sha256": "11af732d4e3f9f7780b9a2005fd744d1d72eb29cceebabb176dc39cff5f8e41f"
+  },
+  {
+   "url": "/assets/f/12056337936e/field-visit-flow.js",
+   "files": [
+    "assets/f/12056337936e/field-visit-flow.js",
+    "field-visit-flow.js"
+   ],
+   "sha256": "12056337936eaba713d0073922accd80c80be68faf53b0d289a7a5a8fb82e627"
+  },
+  {
+   "url": "/assets/f/133b3857dc4e/journey.js",
+   "files": [
+    "assets/f/133b3857dc4e/journey.js",
+    "journey.js"
+   ],
+   "sha256": "133b3857dc4ec15380e70b94cee8e64ae9d64f24d081a318ab714869cb84ead1"
+  },
+  {
+   "url": "/assets/f/13ab8c2f0320/backend.js",
+   "files": [
+    "assets/f/13ab8c2f0320/backend.js",
+    "backend.js"
+   ],
+   "sha256": "13ab8c2f0320bb16d3ea616ea17e86e33231771c019226de25a311bdbeedadba"
+  },
+  {
+   "url": "/assets/f/212ba02b0949/partner-exchange.js",
+   "files": [
+    "assets/f/212ba02b0949/partner-exchange.js",
+    "partner-exchange.js"
+   ],
+   "sha256": "212ba02b0949a4928976041533a13a810f0958ce8dabc0dc5eab5c3f8abe21d6"
+  },
+  {
+   "url": "/assets/f/2147d3143aa5/job-authorization.js",
+   "files": [
+    "assets/f/2147d3143aa5/job-authorization.js",
+    "job-authorization.js"
+   ],
+   "sha256": "2147d3143aa548526e56557807d591e4c1436343ef33cb40705d884d72851368"
+  },
+  {
+   "url": "/assets/f/22212fe04ac3/locale-es.js",
+   "files": [
+    "assets/f/22212fe04ac3/locale-es.js"
+   ],
+   "sha256": "22212fe04ac33445c5b6f053a098f7fda58306c6f81a9afa6b5fdb13d38a5609"
+  },
+  {
+   "url": "/assets/f/2349e4d79768/walkthrough-content.js",
+   "files": [
+    "assets/f/2349e4d79768/walkthrough-content.js",
+    "walkthrough-content.js"
+   ],
+   "sha256": "2349e4d79768c7e335fb91d9e13db692662ae47d5b435ccc9bf26d8e37ee2a06"
+  },
+  {
+   "url": "/assets/f/25546b573e55/workflow-core.js",
+   "files": [
+    "assets/f/25546b573e55/workflow-core.js",
+    "workflow-core.js"
+   ],
+   "sha256": "25546b573e5545d29e863784e67efbfd8f9485a39dfdfcbb7c67ff07d1fb4841"
+  },
+  {
+   "url": "/assets/f/2d28a8d6a32c/page-lesson-content.js",
+   "files": [
+    "assets/f/2d28a8d6a32c/page-lesson-content.js",
+    "page-lesson-content.js"
+   ],
+   "sha256": "2d28a8d6a32cb681140a5c165342de00a2b78d36cbfca8e78e0c13608c25653a"
+  },
+  {
+   "url": "/assets/f/31fd6fcdc4d9/dispatch.js",
+   "files": [
+    "assets/f/31fd6fcdc4d9/dispatch.js",
+    "dispatch.js"
+   ],
+   "sha256": "31fd6fcdc4d9528d61faacc9cff7b6f2e88850ce06ea6d735d9c496a3acd142e"
+  },
+  {
+   "url": "/assets/f/33edf41ae456/migration-files.js",
+   "files": [
+    "assets/f/33edf41ae456/migration-files.js",
+    "migration-files.js"
+   ],
+   "sha256": "33edf41ae456bb5b456a2cf4836625be74183f26f10bef8429c97c1d277a6db1"
+  },
+  {
+   "url": "/assets/f/37a42e89455e/trade-model.js",
+   "files": [
+    "assets/f/37a42e89455e/trade-model.js",
+    "trade-model.js"
+   ],
+   "sha256": "37a42e89455edd73055ff7b8b7f370ac571dfa6eca764ad270c3b4dc1719be63"
+  },
+  {
+   "url": "/assets/f/37f4ed09f16c/trade-register.js",
+   "files": [
+    "assets/f/37f4ed09f16c/trade-register.js",
+    "trade-register.js"
+   ],
+   "sha256": "37f4ed09f16c4af71ebcefdf36d174e1ff5a33d3af2ff9aa17f5bda20f00c26d"
+  },
+  {
+   "url": "/assets/f/3ee6d19f35a2/crew.css",
+   "files": [
+    "assets/f/3ee6d19f35a2/crew.css"
+   ],
+   "sha256": "3ee6d19f35a2b4ccd0a1219d0bf3361daae66f6a6566a9d5d5d7c3335e37c0cf"
+  },
+  {
+   "url": "/assets/f/4119a281aff2/jurisdiction-work.js",
+   "files": [
+    "assets/f/4119a281aff2/jurisdiction-work.js",
+    "jurisdiction-work.js"
+   ],
+   "sha256": "4119a281aff29ed9eb5d98426a6422c1b8c5aeba81f6e0683def767c28d0a638"
+  },
+  {
+   "url": "/assets/f/4ea1f7915811/dispatch-tasks.js",
+   "files": [
+    "assets/f/4ea1f7915811/dispatch-tasks.js",
+    "dispatch-tasks.js"
+   ],
+   "sha256": "4ea1f791581131afced87fdcdc02c677244af9c5b9c70fdf3e5fa77ac9878559"
+  },
+  {
+   "url": "/assets/f/52979255bb7a/page-walkthroughs.js",
+   "files": [
+    "assets/f/52979255bb7a/page-walkthroughs.js",
+    "page-walkthroughs.js"
+   ],
+   "sha256": "52979255bb7a0b39fae75ac8e8469991dc3c6712cb9681d789bf7cbfe7e9fc56"
+  },
+  {
+   "url": "/assets/f/539fbc02d32f/extinguisher-shop.js",
+   "files": [
+    "assets/f/539fbc02d32f/extinguisher-shop.js",
+    "extinguisher-shop.js"
+   ],
+   "sha256": "539fbc02d32f6cd7ee7f1893ea99dfe4c53e33b000720abcc014431dd0e25433"
+  },
+  {
+   "url": "/assets/f/5541f98bc47b/reporting-routes.js",
+   "files": [
+    "assets/f/5541f98bc47b/reporting-routes.js",
+    "reporting-routes.js"
+   ],
+   "sha256": "5541f98bc47b57d1ceff5a989c99fd313147ee7bac934a43aa01c7685d86dca0"
+  },
+  {
+   "url": "/assets/f/566c953c6090/vendor/JSZip-LICENSE.txt",
+   "files": [
+    "assets/f/566c953c6090/vendor/JSZip-LICENSE.txt",
+    "vendor/JSZip-LICENSE.txt"
+   ],
+   "sha256": "566c953c6090b1218ca6217dd7359d45dde46581968586dc607d59a78af6a9c4"
+  },
+  {
+   "url": "/assets/f/595a44ae5b49/migration.css",
+   "files": [
+    "assets/f/595a44ae5b49/migration.css",
+    "migration.css"
+   ],
+   "sha256": "595a44ae5b490cbe845a6797de71e920296304f595563a375dd9da148ea07306"
+  },
+  {
+   "url": "/assets/f/5ba31a56ef7c/emergency-dispatch.js",
+   "files": [
+    "assets/f/5ba31a56ef7c/emergency-dispatch.js",
+    "emergency-dispatch.js"
+   ],
+   "sha256": "5ba31a56ef7c9faa1e9c6401f7b7c6045c21f75fc9c0b133769f66add610e132"
+  },
+  {
+   "url": "/assets/f/5c471ae3fb84/imported-originals.js",
+   "files": [
+    "assets/f/5c471ae3fb84/imported-originals.js",
+    "imported-originals.js"
+   ],
+   "sha256": "5c471ae3fb84833ed174f62479630b4daf647070c02ba42097915b19952a9be3"
+  },
+  {
+   "url": "/assets/f/5e8992b86670/trade-worksheets.js",
+   "files": [
+    "assets/f/5e8992b86670/trade-worksheets.js",
+    "trade-worksheets.js"
+   ],
+   "sha256": "5e8992b8667001b24d87a68ba61638bf021552b0808be3ffec3f2d94836b81bd"
+  },
+  {
+   "url": "/assets/f/5ea04befb248/privacy-settings.css",
+   "files": [
+    "assets/f/5ea04befb248/privacy-settings.css",
+    "privacy-settings.css"
+   ],
+   "sha256": "5ea04befb248b7c341437b6e47ddfac12e8e24e7dc8cafa0b30183e3190a8834"
+  },
+  {
+   "url": "/assets/f/60688bc109e6/continuity.js",
+   "files": [
+    "assets/f/60688bc109e6/continuity.js",
+    "continuity.js"
+   ],
+   "sha256": "60688bc109e6554567d693f3206e8e95d0391c5d4aedf86ef6b475c4d87e957f"
+  },
+  {
+   "url": "/assets/f/61bfb5604a3a/tech-chat.js",
+   "files": [
+    "assets/f/61bfb5604a3a/tech-chat.js",
+    "tech-chat.js"
+   ],
+   "sha256": "61bfb5604a3a8ac85f781c5bcb1723a1a6af47339f3b646a5a50f57ed6dacd0d"
+  },
+  {
+   "url": "/assets/f/6baf9e00e505/operations.css",
+   "files": [
+    "assets/f/6baf9e00e505/operations.css",
+    "operations.css"
+   ],
+   "sha256": "6baf9e00e50545fe33a509946ac8d2e27b097c5e08886c0ba176b6ca1f63c36b"
+  },
+  {
+   "url": "/assets/f/6cc36fee88bc/trade-office.js",
+   "files": [
+    "assets/f/6cc36fee88bc/trade-office.js",
+    "trade-office.js"
+   ],
+   "sha256": "6cc36fee88bcad571f8112ef959c182823820d29962337231a8b6d547d5ae83b"
+  },
+  {
+   "url": "/assets/f/6dce5d66be9e/smart-assistant.js",
+   "files": [
+    "assets/f/6dce5d66be9e/smart-assistant.js",
+    "smart-assistant.js"
+   ],
+   "sha256": "6dce5d66be9ec250577303d7105259e67d793cdbc42840b398110d0220df4cd9"
+  },
+  {
+   "url": "/assets/f/6ee17691b712/walkthrough.js",
+   "files": [
+    "assets/f/6ee17691b712/walkthrough.js",
+    "walkthrough.js"
+   ],
+   "sha256": "6ee17691b712cc0d05e401973d8ea29bac2803e3525d445bc16cfa09b3e01cb2"
+  },
+  {
+   "url": "/assets/f/74ebba11df3d/migration-ui.js",
+   "files": [
+    "assets/f/74ebba11df3d/migration-ui.js",
+    "migration-ui.js"
+   ],
+   "sha256": "74ebba11df3d56b543a1141071021e02c30b850d6d22e1a8f8d0341a03eea549"
+  },
+  {
+   "url": "/assets/f/7954d31788ee/startup-rescue.js",
+   "files": [
+    "assets/f/7954d31788ee/startup-rescue.js",
+    "startup-rescue.js"
+   ],
+   "sha256": "7954d31788eedac8d19e1c42cec749155046a32905c063f25671a0253a2666b7"
+  },
+  {
+   "url": "/assets/f/7997455c24c1/locale-es.js",
+   "files": [
+    "assets/f/7997455c24c1/locale-es.js",
+    "locale-es.js"
+   ],
+   "sha256": "7997455c24c1c0c88745bd4a73f276bb8fb43bb9d5cb54ef21de506561dc9690"
+  },
+  {
+   "url": "/assets/f/7e7eba9d3605/warranty-callbacks.js",
+   "files": [
+    "assets/f/7e7eba9d3605/warranty-callbacks.js",
+    "warranty-callbacks.js"
+   ],
+   "sha256": "7e7eba9d360536e26a64cfb50c378524ba85f43cf98967c358165bf1df5587cf"
+  },
+  {
+   "url": "/assets/f/802a120893eb/equipment-reference.js",
+   "files": [
+    "assets/f/802a120893eb/equipment-reference.js",
+    "equipment-reference.js"
+   ],
+   "sha256": "802a120893eb05b84220cc68b3d54aae231adcb85480d5a3afa6a591dc22e96e"
+  },
+  {
+   "url": "/assets/f/8391fd61035d/crew-qualifications.js",
+   "files": [
+    "assets/f/8391fd61035d/crew-qualifications.js",
+    "crew-qualifications.js"
+   ],
+   "sha256": "8391fd61035db516e87db023859625950642f4f544978f5f0ee6de61bac21754"
+  },
+  {
+   "url": "/assets/f/83d3242805ae/quote-options.js",
+   "files": [
+    "assets/f/83d3242805ae/quote-options.js",
+    "quote-options.js"
+   ],
+   "sha256": "83d3242805ae83aeb9c13f37f76cb75f69ad31baf9c1db579fa6f588cd8b269e"
+  },
+  {
+   "url": "/assets/f/8cf6c6a2d6ff/trade-checklists.js",
+   "files": [
+    "assets/f/8cf6c6a2d6ff/trade-checklists.js",
+    "trade-checklists.js"
+   ],
+   "sha256": "8cf6c6a2d6fffd57ac4704120a6127f6542f569f405839500242b25048a91115"
+  },
+  {
+   "url": "/assets/f/8d84a0a1e2ea/dashboard.js",
+   "files": [
+    "assets/f/8d84a0a1e2ea/dashboard.js",
+    "dashboard.js"
+   ],
+   "sha256": "8d84a0a1e2eafb8c18d999459c61d365283aa1232056635d82715138a14f20cd"
+  },
+  {
+   "url": "/assets/f/943d7f3e296e/equipment-scan.js",
+   "files": [
+    "assets/f/943d7f3e296e/equipment-scan.js",
+    "equipment-scan.js"
+   ],
+   "sha256": "943d7f3e296e8ae5dc8d517b6938a3ca9cef81a7d7b391969c3a2034a6ce2828"
+  },
+  {
+   "url": "/assets/f/9558ea983c83/icons/wade-and-gary.webp",
+   "files": [
+    "assets/f/9558ea983c83/icons/wade-and-gary.webp",
+    "icons/wade-and-gary.webp"
+   ],
+   "sha256": "9558ea983c83bcfe13fcbf9f8f4816c8bc20454486563835171445c063b2f0fb"
+  },
+  {
+   "url": "/assets/f/959457d3bb66/plan-comparison.css",
+   "files": [
+    "assets/f/959457d3bb66/plan-comparison.css",
+    "plan-comparison.css"
+   ],
+   "sha256": "959457d3bb66c18e254631c831cd5a84c082cbf28c2588bb9d5cae3ca2fe56c4"
+  },
+  {
+   "url": "/assets/f/96b9405eabae/trade-filings.js",
+   "files": [
+    "assets/f/96b9405eabae/trade-filings.js",
+    "trade-filings.js"
+   ],
+   "sha256": "96b9405eabaeed0312c61aa0b4ecfaf5ceaa3a677821351d92845a8e529c83e1"
+  },
+  {
+   "url": "/assets/f/9af976cf4f2a/home-layout.css",
+   "files": [
+    "assets/f/9af976cf4f2a/home-layout.css",
+    "home-layout.css"
+   ],
+   "sha256": "9af976cf4f2a793219ae6ce691d7856658df2cec9e1cd3c48f6d645da34c199f"
+  },
+  {
+   "url": "/assets/f/a088a5bb5422/crew.js",
+   "files": [
+    "assets/f/a088a5bb5422/crew.js",
+    "crew.js"
+   ],
+   "sha256": "a088a5bb54222d3f5e63708d1462ca0659bff18c6cf198dcd4c44df0fb2ab899"
+  },
+  {
+   "url": "/assets/f/a1be5d7b6783/migration-guide.js",
+   "files": [
+    "assets/f/a1be5d7b6783/migration-guide.js",
+    "migration-guide.js"
+   ],
+   "sha256": "a1be5d7b67832a2fade8c9af745e43a7c9f6b544feb871df5830aac0a5dc85cc"
+  },
+  {
+   "url": "/assets/f/a31494bdb02c/field-rounds.js",
+   "files": [
+    "assets/f/a31494bdb02c/field-rounds.js",
+    "field-rounds.js"
+   ],
+   "sha256": "a31494bdb02cde6691ab9b90be0f4097119606e98b2c5255753272112e422984"
+  },
+  {
+   "url": "/assets/f/a71d42bc9230/branch-collections.js",
+   "files": [
+    "assets/f/a71d42bc9230/branch-collections.js",
+    "branch-collections.js"
+   ],
+   "sha256": "a71d42bc923030faa1c94bb44e00658d11cf4a96100de4a24a09079c7c7f57a5"
+  },
+  {
+   "url": "/assets/f/a795a6791fa0/project-billing.js",
+   "files": [
+    "assets/f/a795a6791fa0/project-billing.js",
+    "project-billing.js"
+   ],
+   "sha256": "a795a6791fa0485fb7ad19bec616a0adf97e78fae44af2c74338b2e6d0671191"
+  },
+  {
+   "url": "/assets/f/a7d0fbcbc674/reviewed-payroll.js",
+   "files": [
+    "assets/f/a7d0fbcbc674/reviewed-payroll.js",
+    "reviewed-payroll.js"
+   ],
+   "sha256": "a7d0fbcbc674ce7027748dcc8725edb51c720b25890e525b9d3836bc3844ba67"
+  },
+  {
+   "url": "/assets/f/a7d9f8076bdf/workspace.js",
+   "files": [
+    "assets/f/a7d9f8076bdf/workspace.js",
+    "workspace.js"
+   ],
+   "sha256": "a7d9f8076bdf70b61830d2bd192a11d71899c0f9078135d9db5d34c7ada5035e"
+  },
+  {
+   "url": "/assets/f/abce6fba484b/vendor/material-symbols-ui.woff2",
+   "files": [
+    "assets/f/abce6fba484b/vendor/material-symbols-ui.woff2",
+    "vendor/material-symbols-ui.woff2"
+   ],
+   "sha256": "abce6fba484ba3bc0c1f65b5583eaefd484f49f2bf33f625c6e4696f602a33e5"
+  },
+  {
+   "url": "/assets/f/acc7e41455a8/vendor/jszip-3.js",
+   "files": [
+    "assets/f/acc7e41455a8/vendor/jszip-3.js",
+    "vendor/jszip-3.js"
+   ],
+   "sha256": "acc7e41455a80765b5fd9c7ee1b8078a6d160bbbca455aeae854de65c947d59e"
+  },
+  {
+   "url": "/assets/f/adc774e00485/locale.js",
+   "files": [
+    "assets/f/adc774e00485/locale.js",
+    "locale.js"
+   ],
+   "sha256": "adc774e004858d8907d88608bea61137d9ff54b530ea2550d88add07b8e94ad3"
+  },
+  {
+   "url": "/assets/f/adf8c6ef381b/expanded-guides.js",
+   "files": [
+    "assets/f/adf8c6ef381b/expanded-guides.js",
+    "expanded-guides.js"
+   ],
+   "sha256": "adf8c6ef381bcc8b0ffcbf17e7536aa703f87948203596ddfec60300b667e3e5"
+  },
+  {
+   "url": "/assets/f/aecfa46ee9b1/field-timer.js",
+   "files": [
+    "assets/f/aecfa46ee9b1/field-timer.js",
+    "field-timer.js"
+   ],
+   "sha256": "aecfa46ee9b1b1c8e4adb86b0c185263cd29e1f8bd44f35262b8fe6464964f8b"
+  },
+  {
+   "url": "/assets/f/b0ba30c5a15f/work-orders.js",
+   "files": [
+    "assets/f/b0ba30c5a15f/work-orders.js",
+    "work-orders.js"
+   ],
+   "sha256": "b0ba30c5a15f33be46e9f213432aca5114eaf029cfa2a1e0776f284c86037c6d"
+  },
+  {
+   "url": "/assets/f/b0c317577852/trade-catalog.js",
+   "files": [
+    "assets/f/b0c317577852/trade-catalog.js",
+    "trade-catalog.js"
+   ],
+   "sha256": "b0c317577852f0916d1c1cf63e12f8088ce456728f7227629cfbe989f27e5699"
+  },
+  {
+   "url": "/assets/f/b1701b7fde41/equipment-integration.js",
+   "files": [
+    "assets/f/b1701b7fde41/equipment-integration.js",
+    "equipment-integration.js"
+   ],
+   "sha256": "b1701b7fde41d177c968dc0dbcfcc65d0a7f6f92aedeec6a88f0bbf4e401efda"
+  },
+  {
+   "url": "/assets/f/b1e167ece693/trade-spanish.js",
+   "files": [
+    "assets/f/b1e167ece693/trade-spanish.js",
+    "trade-spanish.js"
+   ],
+   "sha256": "b1e167ece693b0b6c881ca2a753a0dcad7d0d2b44694f9cd7c5930f78a3a5142"
+  },
+  {
+   "url": "/assets/f/b29fbbf80515/crew-day-plan.js",
+   "files": [
+    "assets/f/b29fbbf80515/crew-day-plan.js",
+    "crew-day-plan.js"
+   ],
+   "sha256": "b29fbbf8051592d1be89676f3b595652190b3df02901dec76634434ed85b8c85"
+  },
+  {
+   "url": "/assets/f/b3369856cac3/trade-workspace.js",
+   "files": [
+    "assets/f/b3369856cac3/trade-workspace.js",
+    "trade-workspace.js"
+   ],
+   "sha256": "b3369856cac36fdb536bdf4d4290e65c5b0a0de8304409eace3e64764e529123"
+  },
+  {
+   "url": "/assets/f/b5af1f268669/home-layout.js",
+   "files": [
+    "assets/f/b5af1f268669/home-layout.js",
+    "home-layout.js"
+   ],
+   "sha256": "b5af1f268669f01ea4a6c906f7ae41cd19ecde3351ac46458bb128f4abdd441d"
+  },
+  {
+   "url": "/assets/f/ba90f3c0a4f1/live-boot.js",
+   "files": [
+    "assets/f/ba90f3c0a4f1/live-boot.js",
+    "live-boot.js"
+   ],
+   "sha256": "ba90f3c0a4f188959eb18c604e18db0acfaa758ddaf3d112827955ed6c08c94b"
+  },
+  {
+   "url": "/assets/f/bcca57b255c2/trade-beta.css",
+   "files": [
+    "assets/f/bcca57b255c2/trade-beta.css",
+    "trade-beta.css"
+   ],
+   "sha256": "bcca57b255c268fded8364c94de6d1347b8934e82d358115f47715f88cb9e2a4"
+  },
+  {
+   "url": "/assets/f/be922c08ba5f/icons/service-hub-emblem.webp",
+   "files": [
+    "assets/f/be922c08ba5f/icons/service-hub-emblem.webp",
+    "icons/service-hub-emblem.webp"
+   ],
+   "sha256": "be922c08ba5fd4888680f2955d751a44cd3124bd6a78b9d974889794782d3b02"
+  },
+  {
+   "url": "/assets/f/c1fb254eb5d7/trade-profiles.js",
+   "files": [
+    "assets/f/c1fb254eb5d7/trade-profiles.js",
+    "trade-profiles.js"
+   ],
+   "sha256": "c1fb254eb5d7048180fed455b3c04514942d2ef0c00700e991b53277d69e579d"
+  },
+  {
+   "url": "/assets/f/ca0abf29b63f/migration-fields.js",
+   "files": [
+    "assets/f/ca0abf29b63f/migration-fields.js",
+    "migration-fields.js"
+   ],
+   "sha256": "ca0abf29b63f714b2bc3c2e1e97f2d1e55cddecc7b82cce801bf45bc58ac7fc9"
+  },
+  {
+   "url": "/assets/f/cf01d3197999/migration-engine.js",
+   "files": [
+    "assets/f/cf01d3197999/migration-engine.js",
+    "migration-engine.js"
+   ],
+   "sha256": "cf01d3197999519b3d5273945fee7c3088b00709dd2340a96f62322cf03ed75d"
+  },
+  {
+   "url": "/assets/f/cfbb5609c133/walkthrough.css",
+   "files": [
+    "assets/f/cfbb5609c133/walkthrough.css",
+    "walkthrough.css"
+   ],
+   "sha256": "cfbb5609c133e479c73340a871c76588e87d75a19a4698d03a58e67800d58868"
+  },
+  {
+   "url": "/assets/f/d45e29cb825f/privacy-settings.js",
+   "files": [
+    "assets/f/d45e29cb825f/privacy-settings.js",
+    "privacy-settings.js"
+   ],
+   "sha256": "d45e29cb825f5ed0b5b041ab0911dce2c16bb09d73ffae20c9a6a8a71d909ff9"
+  },
+  {
+   "url": "/assets/f/d5e02a0d1549/trade-inventory.js",
+   "files": [
+    "assets/f/d5e02a0d1549/trade-inventory.js",
+    "trade-inventory.js"
+   ],
+   "sha256": "d5e02a0d1549406e97f756a254859b10e1a5a7c8708b56e4fc25a1430e9a2e61"
+  },
+  {
+   "url": "/assets/f/d61ffb03a8d2/operations.js",
+   "files": [
+    "assets/f/d61ffb03a8d2/operations.js",
+    "operations.js"
+   ],
+   "sha256": "d61ffb03a8d29540eedd0ae96e7bbdbc74bd77f6887c239046ab986e45dc0d9a"
+  },
+  {
+   "url": "/assets/f/db615a45f45e/migration-runtime.js",
+   "files": [
+    "assets/f/db615a45f45e/migration-runtime.js",
+    "migration-runtime.js"
+   ],
+   "sha256": "db615a45f45e8cdec05c637bb18227a3ccbe7c215ba0df4a56afda877227e94d"
+  },
+  {
+   "url": "/assets/f/e1ba3441869a/trade-readings.js",
+   "files": [
+    "assets/f/e1ba3441869a/trade-readings.js",
+    "trade-readings.js"
+   ],
+   "sha256": "e1ba3441869af7fb6b8b93f6f9b64673ab2f8e0ff9a62f2bedac6aba8ac88ce7"
+  },
+  {
+   "url": "/assets/f/e26b26f47670/filing-files.js",
+   "files": [
+    "assets/f/e26b26f47670/filing-files.js",
+    "filing-files.js"
+   ],
+   "sha256": "e26b26f476706a02feed17aa8921d8a08230f838be9f4f4f2f8e5f7aa2e09c85"
+  },
+  {
+   "url": "/assets/f/ea54849a9cc7/qbo-sandbox.js",
+   "files": [
+    "assets/f/ea54849a9cc7/qbo-sandbox.js",
+    "qbo-sandbox.js"
+   ],
+   "sha256": "ea54849a9cc7baa8207e8b94588f47692fde0e01c0233e8399ee869c16d846f2"
+  },
+  {
+   "url": "/assets/f/ecd47ed42969/dialog-focus.js",
+   "files": [
+    "assets/f/ecd47ed42969/dialog-focus.js",
+    "dialog-focus.js"
+   ],
+   "sha256": "ecd47ed4296991bbc568e478f10d2839825bfeae79272beb2a1d53a8146a7937"
+  },
+  {
+   "url": "/assets/f/f663431f693f/purchasing.js",
+   "files": [
+    "assets/f/f663431f693f/purchasing.js",
+    "purchasing.js"
+   ],
+   "sha256": "f663431f693f4f84549ed5a7e170288219afef7d5de873cf05331b67ce44c9c9"
+  },
+  {
+   "url": "/assets/f/ff322a0a0197/vendor/MATERIAL-SYMBOLS-NOTICE.txt",
+   "files": [
+    "assets/f/ff322a0a0197/vendor/MATERIAL-SYMBOLS-NOTICE.txt",
+    "vendor/MATERIAL-SYMBOLS-NOTICE.txt"
+   ],
+   "sha256": "ff322a0a01978bdf62353ec08a98c715f6890499c60bcd29c898c8bb298724f6"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/boot.js",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/boot.js",
+    "boot.js"
+   ],
+   "sha256": "e306bdb19b27d1b97e586ada90be83b636f2c2ae6de82737b3b303060a1ada07"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/equipment-data.js",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/equipment-data.js",
+    "equipment-data.js"
+   ],
+   "sha256": "75e407b8dd8f5164cce54eb5a2ca8624ef5384eacb9572723ab406e691a7879c"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/fonts.css",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/fonts.css",
+    "fonts.css"
+   ],
+   "sha256": "088f2bdebe84221c66f7fe70291c2e63fff6a32d0369221586c6622413e621bf"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/guide-interactions.js",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/guide-interactions.js",
+    "guide-interactions.js"
+   ],
+   "sha256": "a39fae63266e455fe895a630721f5fb0150d0f69860988d59822463dbb82874f"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/guide-library.js",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/guide-library.js",
+    "guide-library.js"
+   ],
+   "sha256": "bd76e9012f78c9c7a173d422a7551f3f247f5e768f19b289d83c01c8dabcf4f9"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/icons/apple-touch-icon.png",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/icons/apple-touch-icon.png",
+    "icons/apple-touch-icon.png"
+   ],
+   "sha256": "7621d442a7db8b844828245f2e70e64429d0ff5ba83441f55740a1fc169eb313"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/icons/favicon-32.png",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/icons/favicon-32.png",
+    "icons/favicon-32.png"
+   ],
+   "sha256": "77a6ac0aa42547c7fc97dab43ca9952f61570cc0750905b5713166247508bbcb"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/icons/gold-standard-approved-emblem.png",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/icons/gold-standard-approved-emblem.png",
+    "icons/gold-standard-approved-emblem.png"
+   ],
+   "sha256": "2a8feaef88ffb201eb9fe19cbb07f50f245a9715d99c9faff38feb8ad466fa26"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/icons/icon-192.png",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/icons/icon-192.png",
+    "icons/icon-192.png"
+   ],
+   "sha256": "c0060c10b549d859b5e50cfd83456ba50af408aa5f4c223a14e39563ca9541ad"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/icons/icon-512.png",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/icons/icon-512.png",
+    "icons/icon-512.png"
+   ],
+   "sha256": "8c75caefa5e17db9320d44b699116c4f842b307cc93c71e8bb25f7db8fa5fe29"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/icons/icon-maskable-512.png",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/icons/icon-maskable-512.png",
+    "icons/icon-maskable-512.png"
+   ],
+   "sha256": "1777e5b50b9c46d3a31a5719dd722f2cfeee1c9e8b2b4f6b8838a96cd1a22ece"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/journey.css",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/journey.css",
+    "journey.css"
+   ],
+   "sha256": "db328a38458184d03c8277cb8b143ac1ce94e974bf866f2761ec782be8f9d7b6"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/recover.js",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/recover.js",
+    "recover.js"
+   ],
+   "sha256": "d26bcd0e41c63c87a7a2af858864cbf6c4305e7faacb7a1a69cef0500489d86b"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/release-notice.js",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/release-notice.js",
+    "release-notice.js"
+   ],
+   "sha256": "b29e9b2b6523af6f59ae4839bd5d8f42f7b881f2f7ddfd8bbe899ed80225ebc8"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/screen-view.js",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/screen-view.js",
+    "screen-view.js"
+   ],
+   "sha256": "27d4eb05ea42633cfe00602cc81c4b844761e93d51ae1555f022f34c18b36847"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/update-flow.js",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/update-flow.js",
+    "update-flow.js"
+   ],
+   "sha256": "1394660eccc298d920c8eb0e6445bb107a510383be5e5fbea8c7469804bdb123"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/vendor/591.supabase.js",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/vendor/591.supabase.js",
+    "vendor/591.supabase.js"
+   ],
+   "sha256": "9c305b77dab63dd79eb96efab9069366fb2255bd8731d6b862287558d2560406"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/vendor/MATERIAL-SYMBOLS-LICENSE.txt",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/vendor/MATERIAL-SYMBOLS-LICENSE.txt",
+    "vendor/MATERIAL-SYMBOLS-LICENSE.txt"
+   ],
+   "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/vendor/Supabase-LICENSE",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/vendor/Supabase-LICENSE",
+    "vendor/Supabase-LICENSE"
+   ],
+   "sha256": "334dd6820e2eaeab2064e7c59001b810566728a28a41a7c1dbf69bbee17d0936"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/vendor/ZXing-LICENSE",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/vendor/ZXing-LICENSE",
+    "vendor/ZXing-LICENSE"
+   ],
+   "sha256": "849b3ff4527ff587eecc78736b5685bbba7a44b071f3b944da914e832292f6c0"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/vendor/fonts/Apache-2.0.txt",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/vendor/fonts/Apache-2.0.txt",
+    "vendor/fonts/Apache-2.0.txt"
+   ],
+   "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/vendor/fonts/charter-400.woff",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/vendor/fonts/charter-400.woff",
+    "vendor/fonts/charter-400.woff"
+   ],
+   "sha256": "8a28c21b6aeadb246c8199a986bb6674f59a93d9b7c4c3d008e4ea537bedc144"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/vendor/fonts/charter-700.woff",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/vendor/fonts/charter-700.woff",
+    "vendor/fonts/charter-700.woff"
+   ],
+   "sha256": "d6b51c2b6fc771dab61503c8e63cb2cdcd595ce2ecfcbd5eba5fd0c8d5aa0f92"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/vendor/fonts/dejavu-400.woff",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/vendor/fonts/dejavu-400.woff",
+    "vendor/fonts/dejavu-400.woff"
+   ],
+   "sha256": "cf03333084879f993d64dbff7b6e75cb52858a5cbc6e50090b3eb1cf7bb59bd7"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/vendor/fonts/dejavu-700.woff",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/vendor/fonts/dejavu-700.woff",
+    "vendor/fonts/dejavu-700.woff"
+   ],
+   "sha256": "987b463d93131801bbe1927b00e939dc08611f78c7bd75fe23ab54029cd9faf3"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/vendor/fonts/fonts-dejavu-core-NOTICE.txt",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/vendor/fonts/fonts-dejavu-core-NOTICE.txt",
+    "vendor/fonts/fonts-dejavu-core-NOTICE.txt"
+   ],
+   "sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/vendor/fonts/fonts-liberation-NOTICE.txt",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/vendor/fonts/fonts-liberation-NOTICE.txt",
+    "vendor/fonts/fonts-liberation-NOTICE.txt"
+   ],
+   "sha256": "f32df582a2aab128c07b2f7e36e7b928dc5f6bd82657b905c04f91459f9e5cf9"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/vendor/fonts/fonts-noto-core-NOTICE.txt",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/vendor/fonts/fonts-noto-core-NOTICE.txt",
+    "vendor/fonts/fonts-noto-core-NOTICE.txt"
+   ],
+   "sha256": "075f91382875da1c4b491f1facf2586f55448705133264d98ce15cab6211b125"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/vendor/fonts/fonts-open-sans-NOTICE.txt",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/vendor/fonts/fonts-open-sans-NOTICE.txt",
+    "vendor/fonts/fonts-open-sans-NOTICE.txt"
+   ],
+   "sha256": "94d4b78643f99d7cfa872145b38da578299f401405ca5cba66a5c95bf13933b0"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/vendor/fonts/mono-400.woff",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/vendor/fonts/mono-400.woff",
+    "vendor/fonts/mono-400.woff"
+   ],
+   "sha256": "c0944696eb129ae2dee86259922501d1de0f9e5fcb310b16880f79cb7ebc637e"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/vendor/fonts/mono-700.woff",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/vendor/fonts/mono-700.woff",
+    "vendor/fonts/mono-700.woff"
+   ],
+   "sha256": "d2e4279cdd0e197efa69ffebbd8d499fd1b0c529fb31e68497cd1eaef0666777"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/vendor/fonts/notosans-400.woff",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/vendor/fonts/notosans-400.woff",
+    "vendor/fonts/notosans-400.woff"
+   ],
+   "sha256": "c101b5c2f8f6e6a403e0ac976f1024a80c4751c4e894857ef57fb0e755d6f18c"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/vendor/fonts/notosans-700.woff",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/vendor/fonts/notosans-700.woff",
+    "vendor/fonts/notosans-700.woff"
+   ],
+   "sha256": "e1579aa77c3c490640e112c2ffed6848bbfcada99106db28950770709d78c33e"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/vendor/fonts/notoserif-400.woff",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/vendor/fonts/notoserif-400.woff",
+    "vendor/fonts/notoserif-400.woff"
+   ],
+   "sha256": "1552c68da21c7dc20e93d62e60ec4224ac4c947feb53523294f55d11e9b6bfec"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/vendor/fonts/notoserif-700.woff",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/vendor/fonts/notoserif-700.woff",
+    "vendor/fonts/notoserif-700.woff"
+   ],
+   "sha256": "0329e22b11be155d141689a32c6363a6f9f0b6308b970981c10142ebb797f66f"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/vendor/fonts/opensans-400.woff",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/vendor/fonts/opensans-400.woff",
+    "vendor/fonts/opensans-400.woff"
+   ],
+   "sha256": "f3c7125106010c4c0c9797a979cba118eaf2377c121e08050342a78e7cef3c38"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/vendor/fonts/opensans-700.woff",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/vendor/fonts/opensans-700.woff",
+    "vendor/fonts/opensans-700.woff"
+   ],
+   "sha256": "36208fbae5f5486021cb264b0d59241e0737714b7c7bc584079e80e3288e5e0c"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/vendor/material-symbols-outlined.woff2",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/vendor/material-symbols-outlined.woff2",
+    "vendor/material-symbols-outlined.woff2"
+   ],
+   "sha256": "9993966073090827a155e1307bc2501da08e322c8544e928a936b4b017d09662"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/vendor/supabase-2.45.4.js",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/vendor/supabase-2.45.4.js",
+    "vendor/supabase-2.45.4.js"
+   ],
+   "sha256": "8596965fe918e656600a1b568d3a168f5c0d3d22a600886bb6f44a6555db01e7"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/vendor/zxing-0.20.0.min.js",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/vendor/zxing-0.20.0.min.js",
+    "vendor/zxing-0.20.0.min.js"
+   ],
+   "sha256": "a560a87011ff742441d5770cc5ab0f64cfbfb7b228966c5433783e3ba96dd410"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/viewport.js",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/viewport.js",
+    "viewport.js"
+   ],
+   "sha256": "1f7e04dd2129eed08effec01c61355fbe3b6599f0170ac690d8481ba38888674"
+  },
+  {
+   "url": "/assets/r29.8.57-d7c28e7eb341/window-guard.js",
+   "files": [
+    "assets/r29.8.57-d7c28e7eb341/window-guard.js",
+    "window-guard.js"
+   ],
+   "sha256": "9071f572e319835f9cc9f388621e5816e8b5a2736d16b81e5687b4cb7b30a908"
+  },
+  {
+   "url": "/assets/training-media/lesson-agreements-1c61d569b78b.mp4",
+   "files": [
+    "assets/training-media/lesson-agreements-1c61d569b78b.mp4"
+   ],
+   "sha256": "1c61d569b78b567d524e660db6dd9dc238ad9b774208a6f6c746d41ff44e11b8"
+  },
+  {
+   "url": "/assets/training-media/lesson-agreements-en-81365019a405.vtt",
+   "files": [
+    "assets/training-media/lesson-agreements-en-81365019a405.vtt"
+   ],
+   "sha256": "81365019a405866b15a72d2a46b8bb367d8b476c50ab4358d5f0155be30bb1b5"
+  },
+  {
+   "url": "/assets/training-media/lesson-agreements-es-9213985011fc.vtt",
+   "files": [
+    "assets/training-media/lesson-agreements-es-9213985011fc.vtt"
+   ],
+   "sha256": "9213985011fc57d7f1ee8360c7cde0a9dc3118df0bee1bee98159d5855521724"
+  },
+  {
+   "url": "/assets/training-media/lesson-assist-8180504813cd.mp4",
+   "files": [
+    "assets/training-media/lesson-assist-8180504813cd.mp4"
+   ],
+   "sha256": "8180504813cd1b62ee1c5ba423a86d7629e56823fbebe9d26de00f75d1514c3d"
+  },
+  {
+   "url": "/assets/training-media/lesson-assist-en-30822e18c1e7.vtt",
+   "files": [
+    "assets/training-media/lesson-assist-en-30822e18c1e7.vtt",
+    "assets/training-media/lesson-field-assist-en-30822e18c1e7.vtt"
+   ],
+   "sha256": "30822e18c1e7b3283634cc30a669daca3e4cbcecff960dc394e62c95ceb125ba"
+  },
+  {
+   "url": "/assets/training-media/lesson-assist-es-d225e419f903.vtt",
+   "files": [
+    "assets/training-media/lesson-assist-es-d225e419f903.vtt",
+    "assets/training-media/lesson-field-assist-es-d225e419f903.vtt"
+   ],
+   "sha256": "d225e419f9034e3ae1aa86a4eedd5579631de82e44d748f769772801468cdba9"
+  },
+  {
+   "url": "/assets/training-media/lesson-billing-a8a44138c85c.mp4",
+   "files": [
+    "assets/training-media/lesson-billing-a8a44138c85c.mp4"
+   ],
+   "sha256": "a8a44138c85c13af51bdfe1d5e3183c6d6e9eb5eeef7187fd026e5a4956b336f"
+  },
+  {
+   "url": "/assets/training-media/lesson-billing-en-f94a139904aa.vtt",
+   "files": [
+    "assets/training-media/lesson-billing-en-f94a139904aa.vtt"
+   ],
+   "sha256": "f94a139904aa68d89b774d81e172518d0b0647a135a8b98638cbb004fd920124"
+  },
+  {
+   "url": "/assets/training-media/lesson-billing-es-a5fc4006fdaf.vtt",
+   "files": [
+    "assets/training-media/lesson-billing-es-a5fc4006fdaf.vtt"
+   ],
+   "sha256": "a5fc4006fdaffdb8734510e69288e3b1d4ee2a0a1932670e9fe702588ff53be6"
+  },
+  {
+   "url": "/assets/training-media/lesson-closeout-8ae08cb9a139.mp4",
+   "files": [
+    "assets/training-media/lesson-closeout-8ae08cb9a139.mp4"
+   ],
+   "sha256": "8ae08cb9a139d12b1cf45131a941d0d3912926e0ffe08691b673e7b206134d58"
+  },
+  {
+   "url": "/assets/training-media/lesson-closeout-en-39f5c54a2db4.vtt",
+   "files": [
+    "assets/training-media/lesson-closeout-en-39f5c54a2db4.vtt"
+   ],
+   "sha256": "39f5c54a2db4beca4e5cd4c2c15d4e941610ab77f0bc9300e8df0c5f694d3182"
+  },
+  {
+   "url": "/assets/training-media/lesson-closeout-es-264a3bd3e73c.vtt",
+   "files": [
+    "assets/training-media/lesson-closeout-es-264a3bd3e73c.vtt"
+   ],
+   "sha256": "264a3bd3e73c3babb08e25d92d18d159c9534f5c7a86db208b5f82d0345dc1f0"
+  },
+  {
+   "url": "/assets/training-media/lesson-company-291d980eec25.mp4",
+   "files": [
+    "assets/training-media/lesson-company-291d980eec25.mp4"
+   ],
+   "sha256": "291d980eec25fdd848fd4b4e07bbd9012a82d4ef12fc21e3f2a697726e027655"
+  },
+  {
+   "url": "/assets/training-media/lesson-company-en-2894614fae7b.vtt",
+   "files": [
+    "assets/training-media/lesson-company-en-2894614fae7b.vtt"
+   ],
+   "sha256": "2894614fae7bc1f151ba5d3e543fe9bdfe55323a9081314648b49c923c817913"
+  },
+  {
+   "url": "/assets/training-media/lesson-company-es-f7bf85532606.vtt",
+   "files": [
+    "assets/training-media/lesson-company-es-f7bf85532606.vtt"
+   ],
+   "sha256": "f7bf85532606f82ae519a8f6f3c7f8c05bd48d347e684a27805d1d46e9315df9"
+  },
+  {
+   "url": "/assets/training-media/lesson-crew-e3fdfd787f4f.mp4",
+   "files": [
+    "assets/training-media/lesson-crew-e3fdfd787f4f.mp4"
+   ],
+   "sha256": "e3fdfd787f4fd86893d0a7ea8afcfe3165d74e442ccdaf28d31f02f084f34341"
+  },
+  {
+   "url": "/assets/training-media/lesson-crew-en-c53863a843a6.vtt",
+   "files": [
+    "assets/training-media/lesson-crew-en-c53863a843a6.vtt"
+   ],
+   "sha256": "c53863a843a6deef33f2b5addef772104fb8634c6dd5f3c993d36fc8a81d1d2c"
+  },
+  {
+   "url": "/assets/training-media/lesson-crew-es-56ccc8639cfe.vtt",
+   "files": [
+    "assets/training-media/lesson-crew-es-56ccc8639cfe.vtt"
+   ],
+   "sha256": "56ccc8639cfe412b98145ec0a8c3163e7b7c726d0f314a7f8d9573a3443ef44a"
+  },
+  {
+   "url": "/assets/training-media/lesson-customers-edb6252197ac.mp4",
+   "files": [
+    "assets/training-media/lesson-customers-edb6252197ac.mp4"
+   ],
+   "sha256": "edb6252197ac6b1a9d019329f3baa0068ea1b7b10d002e9fc6e6b449a4c50bc2"
+  },
+  {
+   "url": "/assets/training-media/lesson-customers-en-ca25469b0562.vtt",
+   "files": [
+    "assets/training-media/lesson-customers-en-ca25469b0562.vtt"
+   ],
+   "sha256": "ca25469b05621bdf50a5677b3c82657acadc52502df65f692696a09cdbca7329"
+  },
+  {
+   "url": "/assets/training-media/lesson-customers-es-5a9d5f59fd2c.vtt",
+   "files": [
+    "assets/training-media/lesson-customers-es-5a9d5f59fd2c.vtt"
+   ],
+   "sha256": "5a9d5f59fd2cd53a5e82951f061c6fd1cbe19c5aac314a296752f8461aeedb93"
+  },
+  {
+   "url": "/assets/training-media/lesson-day-9996ee250a9f.mp4",
+   "files": [
+    "assets/training-media/lesson-day-9996ee250a9f.mp4"
+   ],
+   "sha256": "9996ee250a9fddd8aa5d0160ca0f2cffce9dc85a3701addda957d41201a64d5e"
+  },
+  {
+   "url": "/assets/training-media/lesson-day-en-3352478ecbb1.vtt",
+   "files": [
+    "assets/training-media/lesson-day-en-3352478ecbb1.vtt"
+   ],
+   "sha256": "3352478ecbb1e3c7c50cf634fc09671967c6bfc1f90b03d389ba13e3f339f95f"
+  },
+  {
+   "url": "/assets/training-media/lesson-day-es-a28fbe4aba5b.vtt",
+   "files": [
+    "assets/training-media/lesson-day-es-a28fbe4aba5b.vtt"
+   ],
+   "sha256": "a28fbe4aba5bc6d20c6badaafd12112c06527ba2da902340384011ff004ed5d3"
+  },
+  {
+   "url": "/assets/training-media/lesson-dispatch-1d6220e6a421.mp4",
+   "files": [
+    "assets/training-media/lesson-dispatch-1d6220e6a421.mp4"
+   ],
+   "sha256": "1d6220e6a42141d36e2eef177fadd8cd625f339a01a0c784ef10503cccd1b0c9"
+  },
+  {
+   "url": "/assets/training-media/lesson-dispatch-en-60ebdfd4e093.vtt",
+   "files": [
+    "assets/training-media/lesson-dispatch-en-60ebdfd4e093.vtt"
+   ],
+   "sha256": "60ebdfd4e09345ec07aa3247b00cc105b5293c81d6cb5ef9a64354c5d93737f2"
+  },
+  {
+   "url": "/assets/training-media/lesson-dispatch-es-ce84e9e9e689.vtt",
+   "files": [
+    "assets/training-media/lesson-dispatch-es-ce84e9e9e689.vtt"
+   ],
+   "sha256": "ce84e9e9e689657a777b593c0c25bd9c1f5100895353b0cbf7b8e954c146c472"
+  },
+  {
+   "url": "/assets/training-media/lesson-employee-63c9a0720fbc.mp4",
+   "files": [
+    "assets/training-media/lesson-employee-63c9a0720fbc.mp4"
+   ],
+   "sha256": "63c9a0720fbc8bd3491ad6a974675a25ba76a7f32e6445e54682a52d34bde4aa"
+  },
+  {
+   "url": "/assets/training-media/lesson-employee-en-62c4e3237409.vtt",
+   "files": [
+    "assets/training-media/lesson-employee-en-62c4e3237409.vtt"
+   ],
+   "sha256": "62c4e3237409bd8b6657dfa5fb003d39f5e8f39eebef0e7aa2d1f8f1f1823473"
+  },
+  {
+   "url": "/assets/training-media/lesson-employee-es-939eaf0742c0.vtt",
+   "files": [
+    "assets/training-media/lesson-employee-es-939eaf0742c0.vtt"
+   ],
+   "sha256": "939eaf0742c075988af3c136b353505d0cdb1cfc7be7f0a84f60469ad794f8b7"
+  },
+  {
+   "url": "/assets/training-media/lesson-field-assist-693fe9c14fda.mp4",
+   "files": [
+    "assets/training-media/lesson-field-assist-693fe9c14fda.mp4"
+   ],
+   "sha256": "693fe9c14fdaa8bcb7a7794194ffb21fdf5a069e3dc04cf510fc7bbc1fa3a3b3"
+  },
+  {
+   "url": "/assets/training-media/lesson-field-guide-169bec19d9d8.mp4",
+   "files": [
+    "assets/training-media/lesson-field-guide-169bec19d9d8.mp4"
+   ],
+   "sha256": "169bec19d9d830c009394e8c4097ce91131388b605473571aa3e467b31cccbee"
+  },
+  {
+   "url": "/assets/training-media/lesson-field-guide-en-a0393b22446a.vtt",
+   "files": [
+    "assets/training-media/lesson-field-guide-en-a0393b22446a.vtt",
+    "assets/training-media/lesson-guides-en-a0393b22446a.vtt"
+   ],
+   "sha256": "a0393b22446a0b5731d9623fc2898641a569f01be0b9a463f8cd741449044aab"
+  },
+  {
+   "url": "/assets/training-media/lesson-field-guide-es-c55261a86b12.vtt",
+   "files": [
+    "assets/training-media/lesson-field-guide-es-c55261a86b12.vtt",
+    "assets/training-media/lesson-guides-es-c55261a86b12.vtt"
+   ],
+   "sha256": "c55261a86b1286706e4a3dabf41ffc075c236ef3c98f19e7639cec2bd461da49"
+  },
+  {
+   "url": "/assets/training-media/lesson-guides-26e755f34752.mp4",
+   "files": [
+    "assets/training-media/lesson-guides-26e755f34752.mp4"
+   ],
+   "sha256": "26e755f34752d57ea5873e81860e77ac9b9ddfae8dd724bd3cab460423b07d72"
+  },
+  {
+   "url": "/assets/training-media/lesson-inventory-b15c03652345.mp4",
+   "files": [
+    "assets/training-media/lesson-inventory-b15c03652345.mp4"
+   ],
+   "sha256": "b15c036523458f34d8442e57d66045f370e6fffa46266b7efe3317b0559feb33"
+  },
+  {
+   "url": "/assets/training-media/lesson-inventory-en-571ecc8c6459.vtt",
+   "files": [
+    "assets/training-media/lesson-inventory-en-571ecc8c6459.vtt"
+   ],
+   "sha256": "571ecc8c64590d26659695cf3b62c6c56edfc0146b60e2c8857f587982445a2d"
+  },
+  {
+   "url": "/assets/training-media/lesson-inventory-es-69ac20518e66.vtt",
+   "files": [
+    "assets/training-media/lesson-inventory-es-69ac20518e66.vtt"
+   ],
+   "sha256": "69ac20518e669473e3bc36ca3852a30dedc7dcca8970037cf0740113093b8caa"
+  },
+  {
+   "url": "/assets/training-media/lesson-jobs-1d7735f91717.mp4",
+   "files": [
+    "assets/training-media/lesson-jobs-1d7735f91717.mp4"
+   ],
+   "sha256": "1d7735f917171aae9864e5b38d393c7ffa7e18b238309171f87ab5de4ecaf57a"
+  },
+  {
+   "url": "/assets/training-media/lesson-jobs-en-839e706767f3.vtt",
+   "files": [
+    "assets/training-media/lesson-jobs-en-839e706767f3.vtt"
+   ],
+   "sha256": "839e706767f39275242a294c4872c855db7364b407fc01139daac7445e72c57b"
+  },
+  {
+   "url": "/assets/training-media/lesson-jobs-es-00b65728c5a9.vtt",
+   "files": [
+    "assets/training-media/lesson-jobs-es-00b65728c5a9.vtt"
+   ],
+   "sha256": "00b65728c5a9b76646a68439b9fc83281578d87d59f7a77deb3e5d24d3917a53"
+  },
+  {
+   "url": "/assets/training-media/lesson-lookup-d3c380a8473e.mp4",
+   "files": [
+    "assets/training-media/lesson-lookup-d3c380a8473e.mp4"
+   ],
+   "sha256": "d3c380a8473ea9f643360717326f99a52eed03b9046ef7e01527052e0a120c43"
+  },
+  {
+   "url": "/assets/training-media/lesson-lookup-en-068fe9e61964.vtt",
+   "files": [
+    "assets/training-media/lesson-lookup-en-068fe9e61964.vtt"
+   ],
+   "sha256": "068fe9e61964a172ff06fffe9f363aa7c2de873868775391ef514b5046fbe13e"
+  },
+  {
+   "url": "/assets/training-media/lesson-lookup-es-795058bb0aa5.vtt",
+   "files": [
+    "assets/training-media/lesson-lookup-es-795058bb0aa5.vtt"
+   ],
+   "sha256": "795058bb0aa5b8fcb1484efbfb3be4fbe9bbc2a8c1b9c86e1e45000653d2ddd3"
+  },
+  {
+   "url": "/assets/training-media/lesson-migration-4bda3586898c.mp4",
+   "files": [
+    "assets/training-media/lesson-migration-4bda3586898c.mp4"
+   ],
+   "sha256": "4bda3586898c6a0c9e549d149ce01e473f8dbe61bdaf52c669a6c997f3d0230b"
+  },
+  {
+   "url": "/assets/training-media/lesson-migration-en-d5e3aedf5061.vtt",
+   "files": [
+    "assets/training-media/lesson-migration-en-d5e3aedf5061.vtt"
+   ],
+   "sha256": "d5e3aedf50617e07c2e12f22267af1c9d458d9c8fef9effd01505f926d9102cb"
+  },
+  {
+   "url": "/assets/training-media/lesson-migration-es-4768a10f11e2.vtt",
+   "files": [
+    "assets/training-media/lesson-migration-es-4768a10f11e2.vtt"
+   ],
+   "sha256": "4768a10f11e2300e704874d600303b922d5576c4a496b54cee13f7d1f4bf1350"
+  },
+  {
+   "url": "/assets/training-media/lesson-officechat-daf75a245b7e.mp4",
+   "files": [
+    "assets/training-media/lesson-officechat-daf75a245b7e.mp4"
+   ],
+   "sha256": "daf75a245b7e59a73c0ccee88b344fcac01ed5074ae277f1c5e934a60e925272"
+  },
+  {
+   "url": "/assets/training-media/lesson-officechat-en-51cc33d7fbcb.vtt",
+   "files": [
+    "assets/training-media/lesson-officechat-en-51cc33d7fbcb.vtt"
+   ],
+   "sha256": "51cc33d7fbcb0b822fc6c6bd879c6657c04da516a8618abe1ca4b551ac9c3857"
+  },
+  {
+   "url": "/assets/training-media/lesson-officechat-es-1e2e3fc563b8.vtt",
+   "files": [
+    "assets/training-media/lesson-officechat-es-1e2e3fc563b8.vtt"
+   ],
+   "sha256": "1e2e3fc563b8061410acae92c359760d64adf873fa847c040f0727405eb67562"
+  },
+  {
+   "url": "/assets/training-media/lesson-reconcile-042daf7e6630.mp4",
+   "files": [
+    "assets/training-media/lesson-reconcile-042daf7e6630.mp4"
+   ],
+   "sha256": "042daf7e66303c1fc683bdf7d029a788754cc18ba61be7670f01549793df76cf"
+  },
+  {
+   "url": "/assets/training-media/lesson-reconcile-en-a1895287d435.vtt",
+   "files": [
+    "assets/training-media/lesson-reconcile-en-a1895287d435.vtt"
+   ],
+   "sha256": "a1895287d435f88c77bf8c8ce905d5a6ec8a8937ed7ec7344b84a7b5d9f26770"
+  },
+  {
+   "url": "/assets/training-media/lesson-reconcile-es-7a993107b204.vtt",
+   "files": [
+    "assets/training-media/lesson-reconcile-es-7a993107b204.vtt"
+   ],
+   "sha256": "7a993107b204661bc4f3b9a078510ea61589094b8e3e0472801ea2b8afd322f6"
+  },
+  {
+   "url": "/assets/training-media/lesson-reports-9676cae55ab6.mp4",
+   "files": [
+    "assets/training-media/lesson-reports-9676cae55ab6.mp4"
+   ],
+   "sha256": "9676cae55ab636ae5beeb2847b6d43d14fae8cfff640c93c4f90bb397fdfb35f"
+  },
+  {
+   "url": "/assets/training-media/lesson-reports-en-e1e580e38c56.vtt",
+   "files": [
+    "assets/training-media/lesson-reports-en-e1e580e38c56.vtt"
+   ],
+   "sha256": "e1e580e38c5601a072616a44734b4dba6046f09235e9a0c8d2c725ecd60f1f9f"
+  },
+  {
+   "url": "/assets/training-media/lesson-reports-es-c4e9de1eb2a3.vtt",
+   "files": [
+    "assets/training-media/lesson-reports-es-c4e9de1eb2a3.vtt"
+   ],
+   "sha256": "c4e9de1eb2a33318aa0eca085e9dc8e4d23278097d12ebb2e75f314f636c81c7"
+  },
+  {
+   "url": "/assets/training-media/lesson-schedule-e5a5e037449a.mp4",
+   "files": [
+    "assets/training-media/lesson-schedule-e5a5e037449a.mp4"
+   ],
+   "sha256": "e5a5e037449a04dab868a0d7e5ccc98041ea8883733da0e87a1f7829f20f81e1"
+  },
+  {
+   "url": "/assets/training-media/lesson-schedule-en-0a69d61c10ad.vtt",
+   "files": [
+    "assets/training-media/lesson-schedule-en-0a69d61c10ad.vtt"
+   ],
+   "sha256": "0a69d61c10ad78a4df67410f8ff62168e282683676d894c6156612d56f6fd9b9"
+  },
+  {
+   "url": "/assets/training-media/lesson-schedule-es-44286ad5a8e7.vtt",
+   "files": [
+    "assets/training-media/lesson-schedule-es-44286ad5a8e7.vtt"
+   ],
+   "sha256": "44286ad5a8e77f9320794c65e58618b4e70a0ae322637a9991192eae726c54a8"
+  },
+  {
+   "url": "/assets/training-media/lesson-support-18dadba1b6c1.mp4",
+   "files": [
+    "assets/training-media/lesson-support-18dadba1b6c1.mp4"
+   ],
+   "sha256": "18dadba1b6c1ecba359f726592abd704b8b5ef46db3bfdee32ca1dd918b5bcea"
+  },
+  {
+   "url": "/assets/training-media/lesson-support-en-853c51c4f4a8.vtt",
+   "files": [
+    "assets/training-media/lesson-support-en-853c51c4f4a8.vtt"
+   ],
+   "sha256": "853c51c4f4a8dfa2568d15d74e0e33b01852133794ee6d0f92a7ba008f4881d5"
+  },
+  {
+   "url": "/assets/training-media/lesson-support-es-e1a75013678b.vtt",
+   "files": [
+    "assets/training-media/lesson-support-es-e1a75013678b.vtt"
+   ],
+   "sha256": "e1a75013678b0ed389beb6a7b7d036455e2df13bec7ae65bc2b80a21cbe1dec2"
+  },
+  {
+   "url": "/assets/training-media/lesson-techchat-5d6aa11868f3.mp4",
+   "files": [
+    "assets/training-media/lesson-techchat-5d6aa11868f3.mp4"
+   ],
+   "sha256": "5d6aa11868f3838261da52bde87d61cb2f9bc89cd9b56213df2391a0dffc313c"
+  },
+  {
+   "url": "/assets/training-media/lesson-techchat-en-96262772ee08.vtt",
+   "files": [
+    "assets/training-media/lesson-techchat-en-96262772ee08.vtt"
+   ],
+   "sha256": "96262772ee084367f6745e6d74e185fb4ec52780c2577d65d62db1ac44dc8969"
+  },
+  {
+   "url": "/assets/training-media/lesson-techchat-es-5a3d0875a2c3.vtt",
+   "files": [
+    "assets/training-media/lesson-techchat-es-5a3d0875a2c3.vtt"
+   ],
+   "sha256": "5a3d0875a2c378601f141d3c8170333949c9c7eebbe31c853e00b4f449c37520"
+  },
+  {
+   "url": "/assets/training-media/lesson-today-0ba0464bc7f3.mp4",
+   "files": [
+    "assets/training-media/lesson-today-0ba0464bc7f3.mp4"
+   ],
+   "sha256": "0ba0464bc7f3845829ef942bebfc3ff8a2e68c6e62b081bf6b691aa9e57b534b"
+  },
+  {
+   "url": "/assets/training-media/lesson-today-en-0885a98bdcad.vtt",
+   "files": [
+    "assets/training-media/lesson-today-en-0885a98bdcad.vtt"
+   ],
+   "sha256": "0885a98bdcad5ab2acd9902f62b3751cf68e3df5339b84b917fa8167f69894c3"
+  },
+  {
+   "url": "/assets/training-media/lesson-today-es-50899dd5552e.vtt",
+   "files": [
+    "assets/training-media/lesson-today-es-50899dd5552e.vtt"
+   ],
+   "sha256": "50899dd5552eecff1f95f15449f03dbf49b5cd7c20eaf8ba605e5f538d2088b4"
+  },
+  {
+   "url": "/assets/training-media/lesson-truck-728ed7131048.mp4",
+   "files": [
+    "assets/training-media/lesson-truck-728ed7131048.mp4"
+   ],
+   "sha256": "728ed7131048c46fd94ed583d5678ada3687f6580e0f67742cd3e252ba46780f"
+  },
+  {
+   "url": "/assets/training-media/lesson-truck-en-7ef6d1cabac6.vtt",
+   "files": [
+    "assets/training-media/lesson-truck-en-7ef6d1cabac6.vtt"
+   ],
+   "sha256": "7ef6d1cabac61ac1dce6b469ae21151186d7f58e851593f7f8d22a177de9003b"
+  },
+  {
+   "url": "/assets/training-media/lesson-truck-es-069dd839dd6f.vtt",
+   "files": [
+    "assets/training-media/lesson-truck-es-069dd839dd6f.vtt"
+   ],
+   "sha256": "069dd839dd6fb16673c3009cbd510f8df361f91fcb6671137aadc9d333b716dc"
+  },
+  {
+   "url": "/assets/training-media/lesson-verify-sites-091c87aa3c73.mp4",
+   "files": [
+    "assets/training-media/lesson-verify-sites-091c87aa3c73.mp4"
+   ],
+   "sha256": "091c87aa3c7325e0475f30a010b08f69708f357ddc45117ab5363a753a826a7e"
+  },
+  {
+   "url": "/assets/training-media/lesson-verify-sites-en-aad68075a483.vtt",
+   "files": [
+    "assets/training-media/lesson-verify-sites-en-aad68075a483.vtt"
+   ],
+   "sha256": "aad68075a483a40957d620bb6d3cd052ffc03eec67fa5a5499bc1985f05a63e0"
+  },
+  {
+   "url": "/assets/training-media/lesson-verify-sites-es-971a723ea553.vtt",
+   "files": [
+    "assets/training-media/lesson-verify-sites-es-971a723ea553.vtt"
+   ],
+   "sha256": "971a723ea553155493eeef04ac0d1c16177a7d66197429454f980dd11a624353"
+  },
+  {
+   "url": "/assets/training-media/lesson-worksheet-d2901a6b4485.mp4",
+   "files": [
+    "assets/training-media/lesson-worksheet-d2901a6b4485.mp4"
+   ],
+   "sha256": "d2901a6b44853562e4b0230d333b21336932fde34794a5afff8314f3d2024846"
+  },
+  {
+   "url": "/assets/training-media/lesson-worksheet-en-4483b30ce176.vtt",
+   "files": [
+    "assets/training-media/lesson-worksheet-en-4483b30ce176.vtt"
+   ],
+   "sha256": "4483b30ce176ea88eeb65c4b28490c642e2132333995fad751b04a7af31e998a"
+  },
+  {
+   "url": "/assets/training-media/lesson-worksheet-es-17637e8a69df.vtt",
+   "files": [
+    "assets/training-media/lesson-worksheet-es-17637e8a69df.vtt"
+   ],
+   "sha256": "17637e8a69df682adc3a5e27841fcd30cbb74a5fad0bce6a74f987a782766aba"
+  },
+  {
+   "url": "/connection-check",
+   "files": [
+    "connection-check.html"
+   ],
+   "sha256": "e86e007ce5882def6818e6bfcec418a29ab520cb08234ae7066b6e3ec59b22ec"
+  },
+  {
+   "url": "/crew.css",
+   "files": [
+    "crew.css"
+   ],
+   "sha256": "7518e1118f205a732c43d4014206434bdedbb6046aada95d6dd03d1a960a7adf"
+  },
+  {
+   "url": "/legal",
+   "files": [
+    "legal.html"
+   ],
+   "sha256": "74a86a1c50d5692807cca7b50f6f534b618447fec6cd41050d715ccffe2bb986",
+   "transform": "html"
+  },
+  {
+   "url": "/live-build.json",
+   "files": [
+    "live-build.json"
+   ],
+   "sha256": "2975bd4442fc8b929b6fac4cff374638db78aaaf8ebbcfb9d8dc52413f1963d1",
+   "transform": "manifest"
+  },
+  {
+   "url": "/manifest.webmanifest",
+   "files": [
+    "manifest.webmanifest"
+   ],
+   "sha256": "6289c3787e3a652a1ab10b117a8f82db21582de75d6bc42ae7b1d916d9587d79"
+  },
+  {
+   "url": "/privacy-settings",
+   "files": [
+    "privacy-settings.html"
+   ],
+   "sha256": "94ef48dad60521fc93ce62e407a225451c1a849f5293f618097f3ceb92e002ef"
+  },
+  {
+   "url": "/recover",
+   "files": [
+    "recover.html"
+   ],
+   "sha256": "a7070e0174741952d5efb4d0b9353ade975c66c32f0c029149ca43bdff87ea1d"
+  },
+  {
+   "url": "/recovery-29.8.90.js",
+   "files": [
+    "recovery-29.8.90.js"
+   ],
+   "sha256": "32de2b092a707ac5b4677ba08e2e7403e2190fa4ce0cbfca898e2d78d70906bb"
+  },
+  {
+   "url": "/release.json",
+   "files": [
+    "release.json"
+   ],
+   "sha256": "2494f5e5a51d0b9e79fc43ad43a7ad0573477b4b265fc8bb48e444c63d102cea"
+  },
+  {
+   "url": "/styles.css",
+   "files": [
+    "styles.css"
+   ],
+   "sha256": "cecd047a327f7e466dfd2e338f1cb0d13ec22fdc3064ea1bcb9ce3b434f51984"
+  },
+  {
+   "url": "/sw.js",
+   "files": [
+    "sw.js"
+   ],
+   "sha256": "a9f65c293f773bf0bb6b81e64f565b828c58c9f91622c4d3107a5214ec5266a1"
+  }
+ ]
+}
