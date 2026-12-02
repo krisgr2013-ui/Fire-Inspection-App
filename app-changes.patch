@@ -1,0 +1,208 @@
+diff --git a/app.html b/app.html
+index 4b6c912..4782051 100644
+--- a/app.html
++++ b/app.html
+@@ -86,6 +86,16 @@
+     };
+     try{worker.postMessage({type:'GS_SAVED_STATUS'},[channel.port2]);}catch(_){clearTimeout(timeout);channel.port1.close();}
+   }
++  function updateDetails() {
++    const build = document.querySelector('meta[name="gs-build"]')?.content;
++    const parts = [];
++    if (build) parts.push('Build ' + build);
++    if (failedAsset) {
++      panel.dataset.failedAsset = failedAsset;
++      parts.push('Failed file ' + failedAsset);
++    }
++    panel.querySelector('[data-startup-details]').textContent = parts.join(' · ');
++  }
+   function show(){
+     if(panel||(!failed&&usable()))return;
+     panel=document.createElement('section');panel.id='gs-startup-recovery';panel.setAttribute('role','alert');
+@@ -94,8 +104,11 @@
+     const text=document.createElement('p');text.textContent='An app file is taking too long or could not load. You can retry the live app, or use the saved app when available. Your saved records and photos have not been cleared.';
+     const actions=document.createElement('div');actions.dataset.actions='';actions.append(button('Retry live app',()=>open(false)));
+     const status=document.createElement('p');status.setAttribute('role','status');
+-    if(failedAsset)panel.dataset.failedAsset=failedAsset;
+-    panel.append(title,text,actions,status);(document.body||document.documentElement).append(panel);offerSaved();
++    const details = document.createElement('small');
++    details.dataset.startupDetails = '';
++    panel.append(title,text,actions,status,details);
++    updateDetails();
++    (document.body||document.documentElement).append(panel);offerSaved();
+   }
+   window.addEventListener('error',event=>{
+     const t=event.target;
+@@ -106,9 +119,10 @@
+       if(resource.origin!==location.origin)return;
+       const name=assetName(t);
+       if(optionalAssets.has(name))return;
+-      failed=true;failedAsset=/^[a-zA-Z0-9_.-]{1,100}$/.test(name)?name:'';
+-      if(panel&&failedAsset)panel.dataset.failedAsset=failedAsset;
+-      show();
++      failed = true;
++      if (!failedAsset && /^[a-zA-Z0-9_.-]{1,100}$/.test(name)) failedAsset = name;
++      if (panel) updateDetails();
++      else show();
+     }
+   },true);
+   navigator.serviceWorker?.addEventListener('controllerchange',offerSaved);
+diff --git a/backend.js b/backend.js
+index e313345..7cb084e 100644
+--- a/backend.js
++++ b/backend.js
+@@ -161,6 +161,7 @@
+         <div class="row between small"><a href="#" data-auth-go="retry">I’ve been invited — check again</a><a href="#" data-auth-go="signout">Sign out</a></div>`;
+     }
+     el.innerHTML = `<div class="auth-shell"><section class="auth-story" aria-label="Gold Standard Service Hub">${head}<div class="auth-story-main"><span class="auth-eyebrow">THE STANDARD YOU WORK BY</span><h1>From dispatch<br><em>to invoice.</em></h1><p>Built for service techs. <br>By service techs.</p></div><div class="auth-capabilities"><span>INSPECT</span><span>REPORT</span><span>INVOICE</span></div></section><div class="auth-card">${window.GSLocale?.control || ''}${body}${screen === 'signin' && cfg.publicSignupEnabled ? '<div class="auth-trial"><strong>Your next chapter starts here.</strong><span>30 days free. No credit card required.</span><a href="#" data-auth-go="signup">Start your free trial <span aria-hidden="true">→</span></a></div>' : ''}<div class="auth-footer">GOLD STANDARD <span> / </span> SERVICE HUB</div></div></div>`;
++    if (el.querySelector('form[data-auth]')) document.getElementById('splash')?.remove();
+     if (['signin','signup'].includes(screen)) { window.GSAnalytics?.showChoice(el.querySelector('.auth-card')); window.GSAnalytics?.screen(screen); }
+     const first = el.querySelector('input:not([type=radio]), button:not([data-gs-language]), a'); if (first) first.focus();
+   }
+diff --git a/index.html b/index.html
+index 4b6c912..4782051 100644
+--- a/index.html
++++ b/index.html
+@@ -86,6 +86,16 @@
+     };
+     try{worker.postMessage({type:'GS_SAVED_STATUS'},[channel.port2]);}catch(_){clearTimeout(timeout);channel.port1.close();}
+   }
++  function updateDetails() {
++    const build = document.querySelector('meta[name="gs-build"]')?.content;
++    const parts = [];
++    if (build) parts.push('Build ' + build);
++    if (failedAsset) {
++      panel.dataset.failedAsset = failedAsset;
++      parts.push('Failed file ' + failedAsset);
++    }
++    panel.querySelector('[data-startup-details]').textContent = parts.join(' · ');
++  }
+   function show(){
+     if(panel||(!failed&&usable()))return;
+     panel=document.createElement('section');panel.id='gs-startup-recovery';panel.setAttribute('role','alert');
+@@ -94,8 +104,11 @@
+     const text=document.createElement('p');text.textContent='An app file is taking too long or could not load. You can retry the live app, or use the saved app when available. Your saved records and photos have not been cleared.';
+     const actions=document.createElement('div');actions.dataset.actions='';actions.append(button('Retry live app',()=>open(false)));
+     const status=document.createElement('p');status.setAttribute('role','status');
+-    if(failedAsset)panel.dataset.failedAsset=failedAsset;
+-    panel.append(title,text,actions,status);(document.body||document.documentElement).append(panel);offerSaved();
++    const details = document.createElement('small');
++    details.dataset.startupDetails = '';
++    panel.append(title,text,actions,status,details);
++    updateDetails();
++    (document.body||document.documentElement).append(panel);offerSaved();
+   }
+   window.addEventListener('error',event=>{
+     const t=event.target;
+@@ -106,9 +119,10 @@
+       if(resource.origin!==location.origin)return;
+       const name=assetName(t);
+       if(optionalAssets.has(name))return;
+-      failed=true;failedAsset=/^[a-zA-Z0-9_.-]{1,100}$/.test(name)?name:'';
+-      if(panel&&failedAsset)panel.dataset.failedAsset=failedAsset;
+-      show();
++      failed = true;
++      if (!failedAsset && /^[a-zA-Z0-9_.-]{1,100}$/.test(name)) failedAsset = name;
++      if (panel) updateDetails();
++      else show();
+     }
+   },true);
+   navigator.serviceWorker?.addEventListener('controllerchange',offerSaved);
+diff --git a/live.html b/live.html
+index 4b6c912..4782051 100644
+--- a/live.html
++++ b/live.html
+@@ -86,6 +86,16 @@
+     };
+     try{worker.postMessage({type:'GS_SAVED_STATUS'},[channel.port2]);}catch(_){clearTimeout(timeout);channel.port1.close();}
+   }
++  function updateDetails() {
++    const build = document.querySelector('meta[name="gs-build"]')?.content;
++    const parts = [];
++    if (build) parts.push('Build ' + build);
++    if (failedAsset) {
++      panel.dataset.failedAsset = failedAsset;
++      parts.push('Failed file ' + failedAsset);
++    }
++    panel.querySelector('[data-startup-details]').textContent = parts.join(' · ');
++  }
+   function show(){
+     if(panel||(!failed&&usable()))return;
+     panel=document.createElement('section');panel.id='gs-startup-recovery';panel.setAttribute('role','alert');
+@@ -94,8 +104,11 @@
+     const text=document.createElement('p');text.textContent='An app file is taking too long or could not load. You can retry the live app, or use the saved app when available. Your saved records and photos have not been cleared.';
+     const actions=document.createElement('div');actions.dataset.actions='';actions.append(button('Retry live app',()=>open(false)));
+     const status=document.createElement('p');status.setAttribute('role','status');
+-    if(failedAsset)panel.dataset.failedAsset=failedAsset;
+-    panel.append(title,text,actions,status);(document.body||document.documentElement).append(panel);offerSaved();
++    const details = document.createElement('small');
++    details.dataset.startupDetails = '';
++    panel.append(title,text,actions,status,details);
++    updateDetails();
++    (document.body||document.documentElement).append(panel);offerSaved();
+   }
+   window.addEventListener('error',event=>{
+     const t=event.target;
+@@ -106,9 +119,10 @@
+       if(resource.origin!==location.origin)return;
+       const name=assetName(t);
+       if(optionalAssets.has(name))return;
+-      failed=true;failedAsset=/^[a-zA-Z0-9_.-]{1,100}$/.test(name)?name:'';
+-      if(panel&&failedAsset)panel.dataset.failedAsset=failedAsset;
+-      show();
++      failed = true;
++      if (!failedAsset && /^[a-zA-Z0-9_.-]{1,100}$/.test(name)) failedAsset = name;
++      if (panel) updateDetails();
++      else show();
+     }
+   },true);
+   navigator.serviceWorker?.addEventListener('controllerchange',offerSaved);
+diff --git a/startup-rescue.js b/startup-rescue.js
+index 52d13dd..2b54b3d 100644
+--- a/startup-rescue.js
++++ b/startup-rescue.js
+@@ -36,6 +36,16 @@
+     };
+     try{worker.postMessage({type:'GS_SAVED_STATUS'},[channel.port2]);}catch(_){clearTimeout(timeout);channel.port1.close();}
+   }
++  function updateDetails() {
++    const build = document.querySelector('meta[name="gs-build"]')?.content;
++    const parts = [];
++    if (build) parts.push('Build ' + build);
++    if (failedAsset) {
++      panel.dataset.failedAsset = failedAsset;
++      parts.push('Failed file ' + failedAsset);
++    }
++    panel.querySelector('[data-startup-details]').textContent = parts.join(' · ');
++  }
+   function show(){
+     if(panel||(!failed&&usable()))return;
+     panel=document.createElement('section');panel.id='gs-startup-recovery';panel.setAttribute('role','alert');
+@@ -44,8 +54,11 @@
+     const text=document.createElement('p');text.textContent='An app file is taking too long or could not load. You can retry the live app, or use the saved app when available. Your saved records and photos have not been cleared.';
+     const actions=document.createElement('div');actions.dataset.actions='';actions.append(button('Retry live app',()=>open(false)));
+     const status=document.createElement('p');status.setAttribute('role','status');
+-    if(failedAsset)panel.dataset.failedAsset=failedAsset;
+-    panel.append(title,text,actions,status);(document.body||document.documentElement).append(panel);offerSaved();
++    const details = document.createElement('small');
++    details.dataset.startupDetails = '';
++    panel.append(title,text,actions,status,details);
++    updateDetails();
++    (document.body||document.documentElement).append(panel);offerSaved();
+   }
+   window.addEventListener('error',event=>{
+     const t=event.target;
+@@ -56,9 +69,10 @@
+       if(resource.origin!==location.origin)return;
+       const name=assetName(t);
+       if(optionalAssets.has(name))return;
+-      failed=true;failedAsset=/^[a-zA-Z0-9_.-]{1,100}$/.test(name)?name:'';
+-      if(panel&&failedAsset)panel.dataset.failedAsset=failedAsset;
+-      show();
++      failed = true;
++      if (!failedAsset && /^[a-zA-Z0-9_.-]{1,100}$/.test(name)) failedAsset = name;
++      if (panel) updateDetails();
++      else show();
+     }
+   },true);
+   navigator.serviceWorker?.addEventListener('controllerchange',offerSaved);
