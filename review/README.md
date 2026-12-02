@@ -4,7 +4,7 @@ December 2, 2026 · Release 29.8.90, revision 80
 
 The highest-impact defect affected customers and inventory. When the service limited responses to 250 rows, the browser accepted the first 250 as the entire collection. A technician or dispatcher could search for a real record and get an empty result. The corrected browser loaded every record in that test and found the last site and product in a 30,000-record workspace.
 
-The app fixes are on this review branch. The public-site fixes are packaged from the HTML served by the production site. Production deployment and the maximum supported user count remain unverified.
+The app fixes are on this review branch. The public-site fixes are packaged from the HTML served by the production site. The production Worker still serves the earlier build. A maximum concurrent-user count has yet to be established.
 
 ## Issues and fixes
 
@@ -47,13 +47,17 @@ The tests ran the real browser app and Supabase client against an isolated servi
 
 ## Production capacity and release
 
+**Deployed QA checks.** Cloudflare’s `gold-standard-qa` Worker uses a separate, healthy Supabase project. Twelve simultaneous GETs to its sign-in entry, sign-up entry and release manifest all returned HTTP 200. QA serves browser release 29.8.89, while production serves 29.8.90. QA has nine indexes on the documents table and production has twelve. Align these environments before using QA to predict production behavior.
+
+**Database paging.** Both environments already have the composite primary key on company, collection and record ID that the corrected query needs. On the QA database, a transaction-local table held 30,000 synthetic customers, 30,000 sites and 30,000 products. PostgreSQL used an index scan to retrieve a 1,000-product page beyond product 28,000 in 0.598 ms of execution time in one warm run. This measures the query inside PostgreSQL. Browser transfer, API policies, concurrent writes and cold storage add separate costs. The temporary table expired at commit.
+
 **Next capacity upgrade.** The app still downloads entire collections for a signed-in workspace. Limiting the visible rows reduces rendering cost. Network transfer, startup memory and client-side sorting still grow with the tenant. Prioritize server-side customer and product search, indexed by company and collection, with paged results and on-demand detail reads. Preserve the working offline search experience for field crews.
 
-**Capacity verification.** Use a separate Worker and database with production-equivalent limits, policies and indexes. Seed representative row sizes, jobs, equipment and photo histories. Ramp to the expected peak number of simultaneous office and field users, then above it. Track p95 and p99 search/save latency, initial sync time, database connections and query times, Worker errors, reconnects and offline replay. Check for missing, duplicated and overwritten records. Choose a supported user count from the measured pass point.
+**Capacity verification.** Use the QA Worker and database after matching the release, limits, policies and indexes to production. Seed representative row sizes, jobs, equipment and photo histories. Ramp to the expected peak number of simultaneous office and field users, then above it. Track p95 and p99 search/save latency, initial sync time, database connections and query times, Worker errors, reconnects and offline replay. Check for missing, duplicated and overwritten records. Choose a supported user count from the measured pass point.
 
 **Existing traffic.** Earlier in this audit, Worker Analytics reported 8,497 invocations, zero execution errors and 81 client or response-stream disconnects for November 26 through December 1 UTC. Those totals do not establish peak concurrent users or database capacity.
 
-**Remaining coverage.** The review had no isolated deployed Worker/database or target peak. Payment processing, email delivery, tenant enforcement, real multi-device stock contention, disaster recovery, full offline field reports and real-time updates under load remain open. Production-specific testing also needs the complete release source and its asset manifest.
+**Remaining coverage.** A target peak and authenticated QA load-test accounts were unavailable. Payment processing, email delivery, tenant enforcement, real multi-device stock contention, disaster recovery, full offline field reports and real-time updates under load remain open. Production-specific testing also needs the complete release source and its asset manifest.
 
 **Handoff.** Run `python3 setup_app.py` in a fresh checkout of this branch for the patched browser app. The public ZIP includes the corrected documents, two content-hashed assets, a patch against the served pages, hashes and verification results. Integrate the public changes into the full release templates and rebuild the app’s asset hashes and service-worker manifest through the existing production pipeline. The named pricing ZIP was unavailable. GitHub main predates this release.
 
