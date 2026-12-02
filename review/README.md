@@ -1,0 +1,60 @@
+# Gold Standard Service Hub website and stability review
+
+December 2, 2026 · Release 29.8.90, revision 80
+
+The highest-impact defect affected customers and inventory. When the service limited responses to 250 rows, the browser accepted the first 250 as the entire collection. A technician or dispatcher could search for a real record and get an empty result. The corrected browser loaded every record in that test and found the last site and product in a 30,000-record workspace.
+
+The app fixes are on this review branch. The public-site fixes are packaged from the HTML served by the production site. Production deployment and the maximum supported user count remain unverified.
+
+## Issues and fixes
+
+| Priority | Issue | Change and verification |
+| --- | --- | --- |
+| High | Customers, sites and products could disappear from search when the API returned short pages. Offset-based reads could also skip a record when someone deleted an earlier row. | Read forward using the last record ID, keeping the company, collection and search filter on every request. A 250-row service returned all 1,500 records in each collection. A deletion between pages preserved the remaining records. A failed page produced an error and the filtered retry succeeded. |
+| High | Opening inventory built a table row for every product. Large warehouses also rendered all truck and warehouse items in the field. | Office inventory starts with 150 rows. Field stock uses separate batches for each list. Search and totals still use the full collection. At 3,000 products, the inventory view fell from 57,053 HTML elements to 2,906, about 95% fewer. |
+| High | The app could show “Synced” before saved company settings and pricing arrived. During that interval a user could see starter values. | The indicator now waits for the business settings and role-appropriate pricing, along with the record collections. A delayed response kept the indicator at “Connecting.” Once it changed to “Synced,” the saved company and tier were present. |
+| Medium | Resetting appearance saved the defaults, then draft recovery repopulated the open editor with the previous values. | Reset discards its old form draft. Explicitly dismissing a personal or document design form also clears that draft. Save, reopen, cancel, reset, and reload were checked. A simulated storage-full error preserved unsaved inputs for retry. |
+| Medium | Field site lookup offered no way to browse past the first 40 matches. Browser history could also leave the old screen displayed while a search input had focus. | Field lookup retains the first 40 results and adds “Show more.” A focused search field now releases focus when navigation changes views. Paging, last-site search and browser Back passed. |
+| Medium | Public templates used different type and navigation sizes. Some mobile navigation and inline links were hard to find. | A shared responsive stylesheet sets the public type scale. The public patch also restores narrow-screen navigation, underlines inline links and corrects pricing and sample-job destinations. All 108 Chromium page and viewport combinations passed. |
+| Medium | Walkthrough visitors lacked direct pricing and trial exits. A collapsed calculator option could leave a switching cost hard to see. | Added exit links and an itemized cost that stays visible in the estimate. The public patch also aligns the setup FAQ with its search markup and uses the existing branded support address. Mailbox delivery was outside the test. |
+
+## Public website
+
+The live inventory covered all 24 sitemap URLs, the root alias, legal and privacy pages, the brochure, and three app entry URLs. All 31 requested routes returned HTTP 200 after redirects. The public HTML review covered 26 distinct pages and the root alias.
+
+| Check | Observed result |
+| --- | --- |
+| Responsive typography | 27 documents at 320, 390, 768 and 1,280 CSS pixels in Chromium. The corrected pages used the same system font family, 16 px body type and consistent sizes for equivalent heading roles. The largest headings range from 42 to 76 px on the landing and pricing pages. No horizontal page overflow was detected. |
+| Cross-browser behavior | Seven representative routes at two widths in Firefox and WebKit, 14 passes per engine. Checks included the FAQ, video selector, pricing example and walkthrough search/reset. These runs used Linux browser engines. |
+| Landing and demos | All nine FAQs toggled from the keyboard. The landing selector switched among 28 distinct video sources. Seven sample jobs expanded. The library found matching walkthroughs, showed its empty state and restored all 27 entries on reset. Three caption choices and six chapter links were exercised. |
+| Pricing | Fourteen live cases covered the example, crew-size boundaries, billing cycles, equal costs, zero cost, switching costs and invalid inputs. In the corrected estimate, six technicians at $350 per month showed $3,252 annual savings on monthly billing. |
+| Consent and account entry | Legal language switched to Spanish and back. Declining optional analytics persisted after reload. Four fresh mobile sign-up visits reached the form, including one throttled visit. Live form visibility took 5.03–7.22 seconds in these runs. Account creation, real email delivery and payments require separate verification. |
+| Accessibility | Automated checks on live desktop and mobile pages flagged inline-link styling on seven distinct pages. Corrected home, pricing, systems demo and blog templates passed the selected axe WCAG checks at both test widths. Screen-reader testing and physical devices remain outstanding. |
+
+## Signed-in workspace and scale
+
+The tests ran the real browser app and Supabase client against an isolated service containing synthetic records. The service reproduced pagination, settings storage and controlled failures. It also accepted the synthetic customer and product writes. This measures frontend behavior. Production SQL execution, permissions, realtime fan-out, infrastructure latency and billing integrations require their own environment.
+
+| Test | Result |
+| --- | --- |
+| 1,500 customers, sites and products apiece, capped at 250 per response | Before the fix each collection stopped at 250. After the fix each contained 1,500 records, and searches found the last product and site address. |
+| 10,000 customers, 10,000 sites and 10,000 products | All 30,000 loaded. Initial inventory contained 150 rows. “Show more” reached 300. SKU and customer-by-address searches found the last record. |
+| Twelve independent logins against one shared test dataset | All twelve searched for the last item, read an 800-product collection in 125-row responses, and saved a distinct customer. All twelve customer records remained in the shared fixture. No uncaught page errors occurred. |
+| Signed-in views and records | All 20 registered screens opened across office and technician roles. The app created a product, customer and first service site and retained the selected customer tier after reload. Truck and warehouse lists expanded independently. |
+| Personal appearance | Exercised 18 palettes, 17 typeface choices, three text sizes, three display modes, 19 background styles, nine motions, 19 color overrides and the card, border, spacing and column controls. All six bundled font families loaded with external requests blocked. The 320 px profile and design editors and five workspace screens fit at the extra-large text setting. |
+| Personalization and documents | Verified profile photo upload/removal, three screen modes, dashboard widget visibility and order, feature and website pins, and home layout edit/cancel/save. The document designer previewed four layouts, four fonts and eight palettes, then retained the saved custom color after reload. |
+| Company setup | Business name, default price tier, size adjustment, service window, code reference and equipment catalog survived save and reload. A second tab waited for the active workspace window to close, then resumed with the user's saved font. |
+
+## Production capacity and release
+
+**Next capacity upgrade.** The app still downloads entire collections for a signed-in workspace. Limiting the visible rows reduces rendering cost. Network transfer, startup memory and client-side sorting still grow with the tenant. Prioritize server-side customer and product search, indexed by company and collection, with paged results and on-demand detail reads. Preserve the working offline search experience for field crews.
+
+**Capacity verification.** Use a separate Worker and database with production-equivalent limits, policies and indexes. Seed representative row sizes, jobs, equipment and photo histories. Ramp to the expected peak number of simultaneous office and field users, then above it. Track p95 and p99 search/save latency, initial sync time, database connections and query times, Worker errors, reconnects and offline replay. Check for missing, duplicated and overwritten records. Choose a supported user count from the measured pass point.
+
+**Existing traffic.** Earlier in this audit, Worker Analytics reported 8,497 invocations, zero execution errors and 81 client or response-stream disconnects for November 26 through December 1 UTC. Those totals do not establish peak concurrent users or database capacity.
+
+**Remaining coverage.** The review had no isolated deployed Worker/database or target peak. Payment processing, email delivery, tenant enforcement, real multi-device stock contention, disaster recovery, full offline field reports and real-time updates under load remain open. Production-specific testing also needs the complete release source and its asset manifest.
+
+**Handoff.** Run `python3 setup_app.py` in a fresh checkout of this branch for the patched browser app. The public ZIP includes the corrected documents, two content-hashed assets, a patch against the served pages, hashes and verification results. Integrate the public changes into the full release templates and rebuild the app’s asset hashes and service-worker manifest through the existing production pipeline. The named pricing ZIP was unavailable. GitHub main predates this release.
+
+[Public website fix package](public-website-fixes.zip) · [Route inventory](page-inventory.csv) · [Browser verification results](verification.zip)

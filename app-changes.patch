@@ -47,8 +47,252 @@ index 4b6c912..4782051 100644
      }
    },true);
    navigator.serviceWorker?.addEventListener('controllerchange',offerSaved);
+diff --git a/app.js b/app.js
+index b9804b4..a951429 100644
+--- a/app.js
++++ b/app.js
+@@ -1363,7 +1363,7 @@ async function drain() {
+   const pending = Object.values(OUT).some(e => !e.blocked && !waitsForPhoto(e,true));
+   if (blocked) setSync('err', 'Changes kept on this device. Open sync recovery to retry or export.');
+   else if (offline || pending) setSync(offline ? 'offline' : 'syncing');
+-  else if (SYNC === 'offline' || SYNC === 'syncing' || SYNC === 'err') setSync('on');
++  else if (initialSyncComplete && ['offline','syncing','err'].includes(SYNC)) setSync('on');
+   if (pending) retryT = setTimeout(drain, offline ? 15000 : 1500);
+   renderSync();
+ }
+@@ -1506,7 +1506,9 @@ function renderSync() {
+ let ROLE = null, PRICING = null, accountActionsReady = false;
+ window.GSAccountActionsReady = () => accountActionsReady;
+ let sharedReportCache = null;
++let initialSyncComplete = false;
+ async function connectShared() {
++  initialSyncComplete = false;
+   sharedReportCache = null;
+   UI.workspaceOpening=true;
+   const surfaces=[...document.querySelectorAll('.frame,.top,.bottom')];
+@@ -1532,8 +1534,9 @@ async function connectShared() {
+   DB = db; MODE = 'shared';
+   COLS.forEach(c => S[c] = {});
+   S.photos = {};
+-  const firstLoad = new Set();
+-  const timer = setTimeout(() => { if (firstLoad.size < COLS.length) setSync(navigator.onLine === false ? 'offline' : 'err', 'Can’t reach the shared workspace yet. Showing the last saved copy; your edits are kept on this device and sync when the connection returns.'); }, 10000);
++  const pricingId = ROLE === 'tech' ? 'fieldpricing' : 'pricing';
++  const pendingReads = new Set([...COLS, 'config/settings', 'config/' + pricingId]);
++  const timer = setTimeout(() => { if (pendingReads.size) setSync(navigator.onLine === false ? 'offline' : 'err', 'Can’t reach the shared workspace yet. Showing the last saved copy; your edits are kept on this device and sync when the connection returns.'); }, 10000);
+   await loadOutbox();
+   restoreQueuedPhotos();
+   const live = new Set();
+@@ -1581,6 +1584,22 @@ async function connectShared() {
+     return writeCache();
+   };
+   sharedReportCache = cacheOwner;
++  function received(source) {
++    pendingReads.delete(source);
++    if (pendingReads.size) return;
++    const becameReady = !initialSyncComplete;
++    initialSyncComplete = true;
++    clearTimeout(timer);
++    if (SYNC === 'on' || (SYNC === 'syncing' && !becameReady)) return;
++    if (SYNC === 'connecting' || syncNote.startsWith('Can')) setSync('on');
++    drain();
++  }
++  function readFailed(source, err) {
++    if (!cacheCurrent()) return;
++    pendingReads.add(source);
++    initialSyncComplete = false;
++    setSync('err', err.code === 'revoked' ? 'Access to the shared workspace ended.' : 'Live updates stopped. Reload the page to reconnect.');
++  }
+   COLS.forEach(col => {
+     DB.collection(col).onSnapshot(snap => {
+       if (!cacheCurrent()) return;
+@@ -1595,11 +1614,10 @@ async function connectShared() {
+       }
+       live.add(col); cacheView[col] = raw; saveCache();
+       S[col] = mergeView(col, raw);
+-      if (!snap.metadata.fromCache) firstLoad.add(col);
+       if (col === 'jobs' || col === 'filingWork') window.GSFilingFiles?.schedule();
+-      if (firstLoad.size === COLS.length && SYNC !== 'on' && SYNC !== 'syncing') { clearTimeout(timer); if (SYNC !== 'err' || syncNote.startsWith('Can')) setSync('on'); drain(); }
++      if (!snap.metadata.fromCache) received(col);
+       renderSoon();
+-    }, err => { if (cacheCurrent()) setSync('err', err.code === 'revoked' ? 'Access to the shared workspace ended.' : 'Live updates stopped. Reload the page to reconnect.'); });
++    }, err => readFailed(col, err));
+   });
+   const receiveConfig = (id, snap) => {
+     if (!cacheCurrent()) return;
+@@ -1608,11 +1626,11 @@ async function connectShared() {
+     cacheView.config[id] = RAW['config/' + id];
+     if (id === 'settings') cacheView.settings = RAW['config/settings'];
+     saveCache(); rebuildConfig(pending);
++    received('config/' + id);
+     renderSoon();
+   };
+-  DB.doc('config/settings').onSnapshot(snap => receiveConfig('settings', snap), () => {});
+-  const pricingId = ROLE === 'tech' ? 'fieldpricing' : 'pricing';
+-  DB.doc('config/' + pricingId).onSnapshot(snap => receiveConfig(pricingId, snap), () => {});
++  DB.doc('config/settings').onSnapshot(snap => receiveConfig('settings', snap), err => readFailed('config/settings', err));
++  DB.doc('config/' + pricingId).onSnapshot(snap => receiveConfig(pricingId, snap), err => readFailed('config/' + pricingId, err));
+ }
+ function applyPricing() { if (PRICING) { S.settings.tiers = {...defaultTiers(), ...clone(PRICING.tiers || {})}; S.settings.defaultTier = PRICING.defaultTier; if (PRICING.sizeAdj) S.settings.sizeAdj = clone(PRICING.sizeAdj); } }
+ function applyRole() {
+@@ -2157,11 +2175,15 @@ UI.monthStart = todayISO().slice(0, 8) + '01';
+ const VALID = new Set([...OFFICE_VIEWS.map(v => v[0]), ...FIELD_VIEWS.map(v => v[0])]);
+ function visibleFieldViews() { return FIELD_VIEWS.filter(([key])=>key!=='field-tech-chat' || window.GSBackend?.role==='tech' && !PORTAL); }
+ function route() {
++  const previousView = UI.view;
+   const h = location.hash.replace('#', '');
+   if (ROLE === 'tech' && h !== 'support' && !h.startsWith('field')) { location.hash = 'field'; return; }
+   if (h==='field-tech-chat' && window.GSBackend?.role && (window.GSBackend.role!=='tech' || PORTAL)) { location.hash='field';return; }
+   if (VALID.has(h)) { UI.view = h; UI.mode = ROLE === 'tech' || h.startsWith('field') ? 'field' : 'office'; }
+   else UI.view = UI.mode === 'field' ? 'field' : 'today';
++  if (UI.view !== previousView && document.getElementById('view').contains(document.activeElement)) {
++    document.activeElement.blur();
++  }
+   ls('gs-mode', UI.mode);
+   if (window.GSBackend?.user && window.GSBackend?.companyId && !UI.workspaceOpening && !document.getElementById('auth')) window.GSAnalytics?.screen(UI.view);
+   render();
+@@ -2251,8 +2273,10 @@ function renderNav() {
+   $('#bottom').innerHTML = '<div class="nav-fold-slot">'+navFoldButton(true)+'</div>'+mob.map(([k, label, ic]) => `<button data-act="${k === 'more' ? 'more' : 'go'}" data-a="${k}" ${(UI.view === k || (k === 'more' && moreViews.includes(UI.view))) ? 'aria-current="page"' : ''}>${icon(ic)}<span>${k === 'billing' ? 'Billing' : label}</span></button>`).join('');
+ }
+ 
+-const LIST_STEP = 150;
+-function capList(arr, key) { const n = UI.listMax?.[key] || LIST_STEP; return [arr.slice(0, n), arr.length > n ? `<div class="panel-b" style="text-align:center"><button class="btn" data-act="showMore" data-a="${key}">${icon('expand_more')}Show ${Math.min(LIST_STEP, arr.length - n)} more · ${arr.length - n} not shown</button></div>` : '']; }
++const listStep = key => key === 'fieldSites' ? 40 : 150;
++function capList(arr, key) {
++  const step = listStep(key);
++  const n = UI.listMax?.[key] || step; return [arr.slice(0, n), arr.length > n ? `<div class="panel-b" style="text-align:center"><button class="btn" data-act="showMore" data-a="${key}">${icon('expand_more')}Show ${Math.min(step, arr.length - n)} more · ${arr.length - n} not shown</button></div>` : '']; }
+ function pageHead(title, sub, actions = '', recordTitle = false, tools = '') { if (UI.mode === 'office' && ['jobs','billing','schedule'].includes(UI.view)) actions = (window.GSOperations?.filter() || '') + actions; return `<div class="page-h"><div><h1 ${recordTitle ? 'translate="no"' : ''}>${esc(title)}</h1>${sub ? `<p>${sub}</p>` : ''}</div><div class="row page-actions">${actions}</div><details class="page-tools"><summary>${icon('expand_more')}Page tools</summary><div class="row">${tools}${window.GSDashboard?.pagePinButton?.() || ''}</div></details></div>`; }
+ function trialBanner() { const b = billingState(); if (!b || !['trial','past_due'].includes(b.status)) return ''; return `<div class="banner" data-tone="${b.status === 'past_due' ? 'bad' : 'info'}">${icon(b.status === 'past_due' ? 'credit_card_off' : 'hourglass_top')}<div class="grow"><b>${b.status === 'past_due' ? 'Your last payment didn’t go through.' : b.daysLeft + ' day' + (b.daysLeft === 1 ? '' : 's') + ' left in your free trial.'}</b> ${b.status === 'past_due' ? 'Update your card to keep access.' : 'Pick a plan any time — your records carry over.'}</div>${isAdmin() ? `<button class="btn sm primary" data-act="goBilling">${b.status === 'past_due' ? 'Update card' : 'Choose a plan'}</button>` : ''}</div>`; }
+ function emptyWorkspaceBanner() {
+@@ -3150,14 +3174,15 @@ VIEWS.inventory = () => {
+   if (q) ps = ps.filter(p => [p.name, p.sku, p.category, p.brand, p.manufacturerPartNumber].join(' ').toLowerCase().includes(q));
+   const low = vals(S.parts).filter(p => isLow(p));
+   if (UI.stockFilter === 'low') ps = ps.filter(isLow);
++  const [visibleParts, moreParts] = capList(ps, 'inventory');
+   const hasStock = Object.keys(S.parts).length > 0;
+   return `
+   ${pageHead('Inventory', 'Track parts in the warehouse and on technicians’ trucks.', `${window.GSMigrate?.button()||''}<button class="btn primary" data-act="editPart">${icon('add')}Add part</button><button class="btn" data-act="equipmentInventory" data-a="catalog">${icon('menu_book')}Manufacturer catalog</button>`)}
+   <div class="stock-tools"><label class="search">${icon('search')}<input data-inp="invQuery" value="${esc(UI.invQuery)}" placeholder="Search parts" aria-label="Search parts"></label>
+     <div class="chips" role="group" aria-label="Stock filter"><button class="chip" data-act="stockFilter" data-a="all" aria-pressed="${UI.stockFilter!=='low'}">All stock</button><button class="chip" data-act="stockFilter" data-a="low" aria-pressed="${UI.stockFilter==='low'}">Low stock <span class="num">${low.length}</span></button></div></div>
+   <section class="panel">${ps.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Part</th><th>Category</th><th class="r">Price</th><th class="r">Total</th><th class="r">Warehouse</th><th>On trucks</th><th class="r">Reorder at</th><th>Adjust warehouse</th><th>Transfer</th></tr></thead><tbody>
+-    ${ps.map(p => `<tr><td class="click" data-act="editPart" data-a="${p.id}" style="cursor:pointer"><button type="button" class="record-link" data-act="editPart" data-a="${p.id}"><!--gs-record-->${esc(p.name)}<!--/gs-record--></button><div class="small muted mono"><!--gs-record-->${esc(p.sku || '')}<!--/gs-record--></div></td><td>${esc(p.category || '')}</td><td class="r num">${p.price==null||p.priceStatus==='needed'?'Price needed':money(p.price)}</td><td class="r num"><b style="${isLow(p) ? 'color:var(--bad)' : ''}">${p.qty==null?'Not counted':num(p.qty)}</b></td><td class="r num">${p.qty==null?'—':warehouseQty(p)}</td><td class="small">${Object.entries(p.trucks || {}).filter(([, n]) => num(n)).map(([t, n]) => `<span class="pill" style="margin:1px">${esc(firstName(t) || '?')} ${num(n)}</span>`).join('') || '<span class="muted">—</span>'}</td><td class="r num">${num(p.min)}</td><td><div class="row" style="gap:4px;flex-wrap:nowrap"><button class="btn sm" data-act="adj" data-a="${p.id}" data-b="-1" aria-label="Remove one from warehouse">−</button><button class="btn sm" data-act="adj" data-a="${p.id}" data-b="1" aria-label="Receive one into warehouse">+</button></div></td><td><button class="btn sm" data-act="truckMove" data-a="${p.id}">${icon('local_shipping')}Truck</button></td></tr>`).join('')}
+-  </tbody></table></div>` : hasStock ? `<div class="empty"><p>No matching parts.</p><button class="btn" data-act="resetStockSearch">Show all stock</button></div>` : `<div class="empty">${icon('inventory_2')}<p>No parts in company stock yet. Add a part or load the starter list, then enter verified quantities and prices.</p></div>`}</section>
++    ${visibleParts.map(p => `<tr><td class="click" data-act="editPart" data-a="${p.id}" style="cursor:pointer"><button type="button" class="record-link" data-act="editPart" data-a="${p.id}"><!--gs-record-->${esc(p.name)}<!--/gs-record--></button><div class="small muted mono"><!--gs-record-->${esc(p.sku || '')}<!--/gs-record--></div></td><td>${esc(p.category || '')}</td><td class="r num">${p.price==null||p.priceStatus==='needed'?'Price needed':money(p.price)}</td><td class="r num"><b style="${isLow(p) ? 'color:var(--bad)' : ''}">${p.qty==null?'Not counted':num(p.qty)}</b></td><td class="r num">${p.qty==null?'—':warehouseQty(p)}</td><td class="small">${Object.entries(p.trucks || {}).filter(([, n]) => num(n)).map(([t, n]) => `<span class="pill" style="margin:1px">${esc(firstName(t) || '?')} ${num(n)}</span>`).join('') || '<span class="muted">—</span>'}</td><td class="r num">${num(p.min)}</td><td><div class="row" style="gap:4px;flex-wrap:nowrap"><button class="btn sm" data-act="adj" data-a="${p.id}" data-b="-1" aria-label="Remove one from warehouse">−</button><button class="btn sm" data-act="adj" data-a="${p.id}" data-b="1" aria-label="Receive one into warehouse">+</button></div></td><td><button class="btn sm" data-act="truckMove" data-a="${p.id}">${icon('local_shipping')}Truck</button></td></tr>`).join('')}
++  </tbody></table></div>${moreParts}` : hasStock ? `<div class="empty"><p>No matching parts.</p><button class="btn" data-act="resetStockSearch">Show all stock</button></div>` : `<div class="empty">${icon('inventory_2')}<p>No parts in company stock yet. Add a part or load the starter list, then enter verified quantities and prices.</p></div>`}</section>
+   <div class="row stock-secondary">${window.GSExtinguisherShop?.launch()||''}${DB && can('inventory') && ['admin','office'].includes(currentRole()) ? '<button class="btn" data-act="purchasePage">Purchasing and receiving</button><button class="btn" data-act="allocationPage">Stock reservations</button>' : ''}<button class="btn" data-act="exportReorder">${icon('download')}Reorder list</button><button class="btn" data-act="loadStarterParts">${icon('playlist_add')}Load starter parts list</button></div>`;
+ };
+ 
+@@ -3798,11 +3823,12 @@ function nextJobFor(j) {
+ /* ---------- Field: lookup & truck stock ---------- */
+ VIEWS['field-customers'] = () => {
+   const q = UI.fieldQuery.toLowerCase();
+-  const ss = vals(S.sites).filter(s => !q || [s.name, s.address, cust(s.customerId)?.name].join(' ').toLowerCase().includes(q)).sort(by('name')).slice(0, 40);
++  const sites = vals(S.sites).filter(s => !q || [s.name, s.address, cust(s.customerId)?.name].join(' ').toLowerCase().includes(q)).sort(by('name'));
++  const [visibleSites, moreSites] = capList(sites, 'fieldSites');
+   return `${pageHead('Lookup', 'Find a site and its equipment history.')}
+   <label class="search">${icon('search')}<input data-inp="fieldQuery" value="${esc(UI.fieldQuery)}" placeholder="Customer, address, serial, tag or location" aria-label="Search sites and equipment"></label>
+   ${equipmentSearchPanel(q, 'fieldEquipment')}${window.GSTradeAssets?.matches(q)||''}
+-  <section class="panel">${ss.length ? `<div class="list">${ss.map(s => { const d = siteDueSummary(s.id); return `<div class="item" data-act="siteSheet" data-a="${s.id}"><div class="grow"><div class="t"><!--gs-record-->${esc(cust(s.customerId)?.name || '')}<!--/gs-record--></div><div class="s"><!--gs-record-->${esc(s.name)}<!--/gs-record--> · <!--gs-record-->${esc(s.address)}<!--/gs-record--></div></div>${d.overdue ? pill(d.overdue + ' overdue', 'bad') : pill(d.total + ' units')}</div>`; }).join('')}</div>` : '<div class="empty"><p>No sites found.</p></div>'}</section>`;
++  <section class="panel">${visibleSites.length ? `<div class="list">${visibleSites.map(s => { const d = siteDueSummary(s.id); return `<div class="item" data-act="siteSheet" data-a="${s.id}"><div class="grow"><div class="t"><!--gs-record-->${esc(cust(s.customerId)?.name || '')}<!--/gs-record--></div><div class="s"><!--gs-record-->${esc(s.name)}<!--/gs-record--> · <!--gs-record-->${esc(s.address)}<!--/gs-record--></div></div>${d.overdue ? pill(d.overdue + ' overdue', 'bad') : pill(d.total + ' units')}</div>`; }).join('')}</div>${moreSites}` : '<div class="empty"><p>No sites found.</p></div>'}</section>`;
+ };
+ const localizedGuide = g => (window.GSLocale?.language === 'es' && g.bodyEs) ? {...g,title:g.titleEs,body:g.bodyEs} : g;
+ const allGuides = () => [...GUIDES.map(localizedGuide), ...vals(S.settings.guides || {}).map(g => ({...g, cat:'company', custom:true}))];
+@@ -4769,12 +4795,14 @@ VIEWS['field-parts'] = () => {
+   if (!me) return `${pageHead('Truck stock', 'Pick your name on My day to manage your truck.')}<section class="panel"><div class="empty">${icon('local_shipping')}<p>Choose your name on My day first.</p><button class="btn primary" data-act="go" data-a="field">My day</button></div></section>`;
+   const ps = vals(S.parts).filter(p => !q || [p.name, p.sku, p.category, p.brand, p.manufacturerPartNumber].join(' ').toLowerCase().includes(q)).sort(by('name'));
+   const mine = ps.filter(p => truckQty(p, me) > 0), rest = ps.filter(p => !(truckQty(p, me) > 0));
++  const [truckParts, moreTruckParts] = capList(mine, 'truckStock');
++  const [otherParts, moreOtherParts] = capList(rest, 'otherStock');
+   const row = p => `<div class="item" style="cursor:default"><div class="grow" data-act="truckMove" data-a="${p.id}" style="cursor:pointer"><div class="t"><!--gs-record-->${esc(p.name)}<!--/gs-record--></div><div class="s">${warehouseQty(p)} in warehouse${p.category ? ' · ' + esc(p.category) : ''}</div></div><div class="row" style="gap:6px;flex-wrap:nowrap;align-items:center"><button class="btn sm" data-act="truckStep" data-a="${p.id}" data-b="-1" aria-label="Return one ${esc(p.name)} to the warehouse" ${truckQty(p, me) ? '' : 'disabled'}>−</button><b class="num" style="min-width:28px;text-align:center;font-size:18px">${truckQty(p, me)}</b><button class="btn sm" data-act="truckStep" data-a="${p.id}" data-b="1" aria-label="Load one ${esc(p.name)} from the warehouse" ${warehouseQty(p) ? '' : 'disabled'}>+</button></div></div>`;
+   return `${pageHead('My truck', esc(tech(me)?.name || '') + ' · ' + mine.reduce((a, p) => a + truckQty(p, me), 0) + ' items on board')}
+   <p class="small muted">+ loads one from the warehouse, − returns one. Moving stock doesn’t change the company total; it drops when you use a part on a job. Tap a part to load several or correct a count.</p>
+   <label class="search">${icon('search')}<input data-inp="truckQuery" value="${esc(UI.truckQuery)}" placeholder="Search parts" aria-label="Search parts"></label>
+-  <section class="panel"><div class="panel-h"><h3>On my truck</h3></div>${mine.length ? `<div class="list">${mine.map(row).join('')}</div>` : '<p class="panel-b small muted">Nothing loaded yet. Load parts from the warehouse list below.</p>'}</section>
+-  <section class="panel"><div class="panel-h"><h3>Warehouse</h3><span class="small muted">${rest.length} parts</span></div>${rest.length ? `<div class="list">${rest.map(row).join('')}</div>` : '<p class="panel-b small muted">No other parts.</p>'}</section>`;
++  <section class="panel"><div class="panel-h"><h3>On my truck</h3></div>${mine.length ? `<div class="list">${truckParts.map(row).join('')}</div>${moreTruckParts}` : '<p class="panel-b small muted">Nothing loaded yet. Load parts from the warehouse list below.</p>'}</section>
++  <section class="panel"><div class="panel-h"><h3>Warehouse</h3><span class="small muted">${rest.length} parts</span></div>${rest.length ? `<div class="list">${otherParts.map(row).join('')}</div>${moreOtherParts}` : '<p class="panel-b small muted">No other parts.</p>'}</section>`;
+ };
+ 
+ /* =========================================================
+@@ -4911,7 +4939,13 @@ function renderModal(keep) {
+   window.GSDialog?.mount(root.querySelector('.modal'));
+   window.GSJourney?.afterRender();
+ }
+-function closeModal() { modalState = null; $('#modal-root').innerHTML = ''; if (renderDeferred) render(); window.GSDialog?.release(); }
++function closeModal() {
++  window.GSDiscardDraft?.(document.querySelector('#modal-root form:is([data-form="studioSave"],[data-form="documentStyle"])'));
++  modalState = null;
++  $('#modal-root').innerHTML = '';
++  if (renderDeferred) render();
++  window.GSDialog?.release();
++}
+ document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (document.getElementById('scanner')) { closeScanner(); return; } if (modalState) closeModal(); } });
+ const opt = (v, l, sel, literal = false) => `<option value="${esc(v)}" ${(literal || S.customers[v] || S.sites[v] || S.techs[v] || S.jobs[v] || S.units[v]) ? 'translate="no"' : ''} ${String(sel ?? '') === String(v) ? 'selected' : ''}>${esc(literal ? l : tradeLabel(l))}</option>`;
+ const fld = (label, inner, cls = '') => `<label class="fld ${cls}"><span>${label}</span>${inner}</label>`;
+@@ -6599,7 +6633,11 @@ const A = {
+   brandLogoOff: () => setBrand({logo:''}),
+   dispatchCheckMore: () => { UI.dispatchCheckLimit = (UI.dispatchCheckLimit || 4) + 8; render(); },
+   dispatchCheckLess: () => { UI.dispatchCheckLimit = 4; render(); },
+-  showMore: k => { (UI.listMax ||= {})[k] = (UI.listMax[k] || LIST_STEP) + LIST_STEP; render(); },
++  showMore: key => {
++    const step = listStep(key);
++    (UI.listMax ||= {})[key] = (UI.listMax[key] || step) + step;
++    render();
++  },
+   deleteGuide: id => { if (!need('guides')) return; const g = {...(S.settings.guides || {})}; delete g[id]; S.settings.guides = g; saveSettings(); closeModal(); render(); toast('Guide deleted'); },
+   printManual: () => printHtml(wrapDoc('Field reference manual', fieldManualBody())),
+   downloadManual: () => { const body = fieldManualBody(); offerDownload('field-reference-manual.html', wrapDoc('Field reference manual', body)); },
+@@ -6951,8 +6989,8 @@ const A = {
+   newDoc: col => { const isQ = col === 'quotes'; const d = put(col, {number:nextNumber(col, isQ ? 'Q-' : 'INV-', isQ ? 2001 : 5001), status:'draft', taxRate:ST().taxRate, lines:[{desc:'', qty:1, price:0}], ...(isQ ? {validUntil:addDays(todayISO(), 30)} : {dueDate:addDays(todayISO(), num(ST().terms))})}); openModal(docModal, col, d.id); },
+   openDoc: (col, id) => openModal(docModal, col, id),
+   prepareFollowUp: () => { const [col,id]=modalState.args; if (need('billingDocs')) openModal(followUpModal,col,id); },
+-  stockFilter: key => { UI.stockFilter=key==='low'?'low':'all'; render(); },
+-  resetStockSearch: () => { UI.invQuery=''; UI.stockFilter='all'; render(); },
++  stockFilter: key => { UI.stockFilter=key==='low'?'low':'all'; if (UI.listMax) delete UI.listMax.inventory; render(); },
++  resetStockSearch: () => { UI.invQuery=''; UI.stockFilter='all'; if (UI.listMax) delete UI.listMax.inventory; render(); },
+   exportReorder: () => { if (!need('inventory')) return; const rows=window.GSWorkflow.reorderRows(vals(S.parts)); if (!rows.length) return toast('No parts are below their minimum stock level.'); csvOut('stock-reorder-'+todayISO()+'.csv', [['Part','SKU','Company stock','Minimum','Suggested quantity','Unit cost (if known)','Estimated cost (if known)'], ...rows.map(r=>[r.name,r.sku,r.onHand,r.minimum,r.orderQty,r.unitCost ?? '',r.estimatedCost ?? ''])]); },
+   sendDoc: () => { const [col, id] = modalState.args; openModal(sendModal, col, id); },
+   markSent: () => { const [col, id] = modalState.args; const d = clone(S[col][id]); if (d.status === 'draft') d.status = 'sent'; d.sentAt = new Date().toISOString(); d.sentTo = billEmail(cust(d.customerId)); put(col, d); openModal(docModal, col, id); toast('Marked as sent'); },
+@@ -7342,9 +7380,13 @@ function refreshScope(f, over, keepUnits, changed) {
+ const I = {
+   jobQuery: el => { UI.jobQuery = el.value; softRender(); },
+   custQuery: el => { UI.custQuery = el.value; if (UI.listMax) delete UI.listMax.officeEquipment; softRender(); },
+-  truckQuery: el => { UI.truckQuery=el.value; softRender(); },
+-  invQuery: el => { UI.invQuery = el.value; softRender(); },
+-  fieldQuery: el => { UI.fieldQuery = el.value; if (UI.listMax) delete UI.listMax.fieldEquipment; softRender(); },
++  truckQuery: el => {
++    UI.truckQuery = el.value;
++    if (UI.listMax) { delete UI.listMax.truckStock; delete UI.listMax.otherStock; }
++    softRender();
++  },
++  invQuery: el => { UI.invQuery = el.value; if (UI.listMax) delete UI.listMax.inventory; softRender(); },
++  fieldQuery: el => { UI.fieldQuery = el.value; if (UI.listMax) { delete UI.listMax.fieldEquipment; delete UI.listMax.fieldSites; } softRender(); },
+   guideQuery: el => { UI.guideQuery = el.value; softRender(); },
+   signer: el => { const id=el.closest('[data-closeout-job]').dataset.closeoutJob; UI.signer={jobId:id,name:el.value}; void saveSignatureDraft(id); },
+   reviewer: el => { const box=el.closest('[data-closeout-job]'); UI.reviewer={jobId:box.dataset.closeoutJob,name:el.value,affirm:box.querySelector('[name=affirm]').checked}; void saveSignatureDraft(UI.reviewer.jobId); },
+diff --git a/appearance.js b/appearance.js
+index 0fa4ffa..d34ad98 100644
+--- a/appearance.js
++++ b/appearance.js
+@@ -339,7 +339,16 @@ A.studioMatchButtons=()=>{
+ A.studioScene=(key)=>{const f=document.querySelector('[data-form="studioSave"]');if(!f||!Object.hasOwn(SCENES,key)||modalState?.studioKey!==profileKey())return;f.elements.pattern.value=key;C.studioPreview(f.elements.pattern);};
+ A.designStudio=()=>{if(!profileKey()||PORTAL)return;openModal(studio);};
+ F.studioSave=fd=>{if(fd.get('context')!==profileKey()||modalState?.studioKey!==profileKey())return toast('Your account changed. Reopen Design studio.');const form=document.querySelector('[data-form="studioSave"]');if(!form)return;const patch=formLook(form);if(saveProfileAppearance(patch)){applyProfileAppearance();closeModal();render();toast('Your new look is saved.');}};
+-A.studioReset=()=>{if(modalState?.studioKey!==profileKey())return;if(saveProfileAppearance({...DEFAULTS,theme:'light',accent:'company',font:'original',size:'standard'})){applyProfileAppearance();renderModal();render();toast('Your design is reset. Widgets and pins are unchanged.');}};
++A.studioReset=()=>{
++ if(modalState?.studioKey!==profileKey())return;
++ const defaults={...DEFAULTS,theme:'light',accent:'company',font:'original',size:'standard'};
++ if(!saveProfileAppearance(defaults))return;
++ window.GSDiscardDraft?.(document.querySelector('form[data-form="studioSave"]'));
++ applyProfileAppearance();
++ renderModal();
++ render();
++ toast('Your design is reset. Widgets and pins are unchanged.');
++};
+ function welcome(){const p=clean(profileAppearance||{});if(!p.showWelcome||UI.mode!=='office')return '';const name=String(window.GSBackend?.membership?.full_name||'').trim().split(/\s+/)[0];return `<section class="studio-welcome"><div class="studio-greeting"><h2 ${p.greeting ? 'translate="no"' : ''}>${esc(p.greeting||'Welcome back'+(name?', '+name:'')+'.')}</h2><p class="small">${esc(fmtDay(todayISO()))}${name?' · '+esc(name):''}</p></div><div class="studio-weather" data-weather aria-live="polite">${window.GSJourney?.weatherMarkup()||'<span class="small">Weather is getting ready…</span>'}</div></section>`;}
+ 
+ 
 diff --git a/backend.js b/backend.js
-index e313345..7cb084e 100644
+index e313345..447a753 100644
 --- a/backend.js
 +++ b/backend.js
 @@ -161,6 +161,7 @@
@@ -59,6 +303,101 @@ index e313345..7cb084e 100644
      if (['signin','signup'].includes(screen)) { window.GSAnalytics?.showChoice(el.querySelector('.auth-card')); window.GSAnalytics?.screen(screen); }
      const first = el.querySelector('input:not([type=radio]), button:not([data-gs-language]), a'); if (first) first.focus();
    }
+@@ -433,18 +434,28 @@
+     // Live changes that arrive while a collection is being (re)loaded are held and replayed on top,
+     // so a slow reload can't roll a record back to an older copy.
+     const inflight = {}, heldEvents = {};
++    // Continue by the last record ID so a deletion on an earlier page cannot shift the next page.
++    async function* rowPages(col, filter) {
++      let after = null;
++      for (;;) {
++        let query = sb.from('docs').select('id,data').eq('company_id', cid).eq('col', col);
++        if (filter) query = query.eq('data->>' + filter.field, String(filter.value));
++        if (after !== null) query = query.gt('id', after);
++        const { data, error } = await query.order('id', { ascending: true }).limit(1000);
++        if (error) throw error;
++        if (!data.length) return;
++        after = data[data.length - 1].id;
++        yield data;
++      }
++    }
+     async function fetchCol(col) {
+       if (inflight[col]) return inflight[col];
+       heldEvents[col] = [];
+       inflight[col] = (async () => {
+-        const rows = []; let from = 0;
+-        for (;;) {
+-          // A fixed sort order is required: without it, paging past 1,000 records can skip or repeat rows.
+-          const { data, error } = await sb.from('docs').select('id,data').eq('company_id', cid).eq('col', col).order('id', { ascending: true }).range(from, from + 999);
+-          if (error) throw error;
+-          rows.push(...data); if (data.length < 1000) break; from += 1000;
++        const map = new Map();
++        for await (const page of rowPages(col)) {
++          for (const row of page) map.set(row.id, row.data);
+         }
+-        const map = new Map(rows.map(r => [r.id, r.data]));
+         for (const ev of heldEvents[col] || []) { if (ev.del) map.delete(ev.id); else map.set(ev.id, ev.data); }
+         cache[col] = map; loaded.add(col);
+       })();
+@@ -600,14 +611,9 @@
+         where: (field, op, value) => collection(col, { field, value }),
+         async get() {
+           let rows = [];
+-          for (let from = 0; ; from += 1000) {
+-            let q = sb.from('docs').select('id,data').eq('company_id', cid).eq('col', col);
+-            if (filter) q = q.eq('data->>' + filter.field, String(filter.value));
+-            const { data, error } = await q.order('id', { ascending: true }).range(from, from + 999);
+-            if (error) throw toErr(error);
+-            rows.push(...(data || []));
+-            if (!data || data.length < 1000) break;
+-          }
++          try {
++            for await (const page of rowPages(col, filter)) rows.push(...page);
++          } catch (error) { throw toErr(error); }
+           if (col === 'photos' && rows.length) {
+             const paths = rows.map(r => r.data.path).filter(Boolean);
+             const signed = [];
+diff --git a/continuity.js b/continuity.js
+index 4c99957..74d36dc 100644
+--- a/continuity.js
++++ b/continuity.js
+@@ -2,7 +2,7 @@
+ (function () {
+   const W=window.GSWorkspace;
+   let restored=false, drafts={}, resumeModal=null, saveTimer;
+-  const mounted=new WeakSet(), formKeys=new WeakMap();
++  const mounted=new WeakSet(), discarded=new WeakSet(), formKeys=new WeakMap();
+   const context=()=>({project:window.GS_CONFIG?.supabaseUrl || '',companyId:window.GSBackend?.companyId,userId:window.GSBackend?.user?.id,role:window.GSBackend?.role});
+   const formKey=f=>{if(!formKeys.has(f))formKeys.set(f,[UI.view,f.closest('#modal-root')?'modal:'+String(modalState?.fn?.name)+':'+JSON.stringify(modalState?.args||[]):'page',f.dataset.form,...(f.dataset.form==='tradeRecord'?[modalState?.recordAsset||'',modalState?.recordParent||'',modalState?.evidenceMode||'full']:[])].join('|'));return formKeys.get(f);};
+   function capture(pending=false) {
+@@ -11,7 +11,7 @@
+     const previous=W.read(context());
+     const forms={...(previous?.forms||{})};
+     document.querySelectorAll('#view form[data-form], #modal-root form[data-form]').forEach(f=>{
+-      if(['supportReview','tradeClose'].includes(f.dataset.form))return;
++      if(discarded.has(f)||['supportReview','tradeClose'].includes(f.dataset.form))return;
+       mounted.add(f);
+       const fields=Array.from(f.elements).filter(e=>e.name&&!(f.dataset.form==='tradeRecord'&&['signature','attest'].includes(e.name))&&!['password','file','submit','button','hidden'].includes(e.type)).map(e=>({name:e.name,value:e.value,checked:e.checked,type:e.type}));
+       forms[formKey(f)]=f.dataset.form==='customer' ? {fields,contacts:customerContactRows(f),baseline:modalState?.customerContacts}
+@@ -111,7 +111,17 @@
+     if (applied&&stored) W.write(context(),stored);
+   }
+   const later=()=>{clearTimeout(saveTimer);saveTimer=setTimeout(()=>capture(false),150);};
+-  document.addEventListener('submit',e=>{const f=e.target.closest('form[data-form]');if(!f)return;const k=formKey(f),state=W.read(context());delete drafts[k];if(state?.forms){delete state.forms[k];W.write(context(),state);}},true);
++  function clearDraft(form) {
++    const key=formKey(form), state=W.read(context());
++    delete drafts[key];
++    if(state?.forms && Object.hasOwn(state.forms,key)){delete state.forms[key];W.write(context(),state);}
++  }
++  window.GSDiscardDraft=form=>{
++    if(!form)return;
++    discarded.add(form);
++    clearDraft(form);
++  };
++  document.addEventListener('submit',e=>{const f=e.target.closest('form[data-form]');if(f)clearDraft(f);},true);
+   document.addEventListener('input',later); document.addEventListener('change',later);
+   window.addEventListener('beforeunload',()=>capture(true));
+   window.addEventListener('pagehide',()=>capture(true));
 diff --git a/index.html b/index.html
 index 4b6c912..4782051 100644
 --- a/index.html
