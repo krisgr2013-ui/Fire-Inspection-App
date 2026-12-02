@@ -4,7 +4,7 @@ December 2, 2026 · Release 29.8.90, revision 80
 
 The highest-impact defect affected customers and inventory. When the service limited responses to 250 rows, the browser accepted the first 250 as the entire collection. A technician or dispatcher could search for a real record and get an empty result. The corrected browser loaded every record in that test and found the last site and product in a 30,000-record workspace.
 
-The app fixes are on this review branch. The public-site fixes are packaged from the HTML served by the production site. The production Worker still serves the earlier build. A maximum concurrent-user count has yet to be established.
+The app fixes and a repeatable browser regression test are on this review branch. The public-site fixes are packaged from the HTML served by the production site. The production Worker still serves the earlier build. A maximum concurrent-user count has yet to be established.
 
 ## Issues and fixes
 
@@ -26,7 +26,7 @@ The live inventory covered all 24 sitemap URLs, the root alias, legal and privac
 | --- | --- |
 | Responsive typography | 27 documents at 320, 390, 768 and 1,280 CSS pixels in Chromium. The corrected pages used the same system font family, 16 px body type and consistent sizes for equivalent heading roles. The largest headings range from 42 to 76 px on the landing and pricing pages. No horizontal page overflow was detected. |
 | Cross-browser behavior | Seven representative routes at two widths in Firefox and WebKit, 14 passes per engine. Checks included the FAQ, video selector, pricing example and walkthrough search/reset. These runs used Linux browser engines. |
-| Landing and demos | All nine FAQs toggled from the keyboard. The landing selector switched among 28 distinct video sources. Seven sample jobs expanded. The library found matching walkthroughs, showed its empty state and restored all 27 entries on reset. Three caption choices and six chapter links were exercised. |
+| Landing and demos | All nine FAQs toggled from the keyboard. Chromium played the landing hero and all 28 video choices. All 29 sources advanced playback and produced a video frame. Seven sample jobs expanded. The library found matching walkthroughs, showed its empty state and restored all 27 entries on reset. Three caption choices and six chapter links were exercised. |
 | Pricing | Fourteen live cases covered the example, crew-size boundaries, billing cycles, equal costs, zero cost, switching costs and invalid inputs. In the corrected estimate, six technicians at $350 per month showed $3,252 annual savings on monthly billing. |
 | Consent and account entry | Legal language switched to Spanish and back. Declining optional analytics persisted after reload. Four fresh mobile sign-up visits reached the form, including one throttled visit. Live form visibility took 5.03–7.22 seconds in these runs. Account creation, real email delivery and payments require separate verification. |
 | Accessibility | Automated checks on live desktop and mobile pages flagged inline-link styling on seven distinct pages. Corrected home, pricing, systems demo and blog templates passed the selected axe WCAG checks at both test widths. Screen-reader testing and physical devices remain outstanding. |
@@ -44,6 +44,19 @@ The tests ran the real browser app and Supabase client against an isolated servi
 | Personal appearance | Exercised 18 palettes, 17 typeface choices, three text sizes, three display modes, 19 background styles, nine motions, 19 color overrides and the card, border, spacing and column controls. All six bundled font families loaded with external requests blocked. The 320 px profile and design editors and five workspace screens fit at the extra-large text setting. |
 | Personalization and documents | Verified profile photo upload/removal, three screen modes, dashboard widget visibility and order, feature and website pins, and home layout edit/cancel/save. The document designer previewed four layouts, four fonts and eight palettes, then retained the saved custom color after reload. |
 | Company setup | Business name, default price tier, size adjustment, service window, code reference and equipment catalog survived save and reload. A second tab waited for the active workspace window to close, then resumed with the user's saved font. |
+
+## Scheduling, billing and inventory
+
+| Issue or workflow | Change and verification |
+| --- | --- |
+| A large billing form rendered over 20,000 options before the first edit. | With 10,000 customers and 10,000 products, a new quote built two selects of 10,001 options each. The revised job, site, quote and invoice selectors show 150 choices per page and search the full list. The revised quote opened with 151 options per select, including its prompt. Keyboard-accessible controls cover the full list. Filtering preserves an already selected record. The billing editor fit a 320 px viewport. |
+| Selecting a catalog item could leave the new line invisible while focus remained in the editor. | The document now shows the new line and places focus on its quantity. A quote and invoice each retained their customer, catalog item, quantity, tax and expected $116.55 total. |
+| A billing editor could keep showing its provisional number while a user was typing. A download during the first save could carry that temporary number. | New quotes and invoices now display a pending draft label. Draft downloads remain available, and sending waits for the assigned number. The open editor updates the number without moving focus. Two isolated clients initially proposed the same invoice number. With simulated server confirmation, each displayed its own final number. The regression test also checked the download content and preserved a partially edited quantity. |
+| Scheduling and inventory | In the 30,000-record workspace, a dispatcher located the final customer, searched that customer's sites by address, selected a technician and scheduled a visit. The job, recurring agreement, quote, invoice and stock adjustment survived reload. Two independent clients also submitted separate +1 stock operations against the same item. The isolated service moved from three to five. |
+
+**Database safeguards.** Read-only inspection confirmed that production assigns job, quote and invoice numbers on insert and enforces uniqueness by company and document type. The stock update routine locks the target row and accepts an operation identifier. These safeguards also exist in QA. The catalog check and isolated concurrency tests covered different parts of the workflow. Production records were untouched.
+
+**Repeatable regression.** From a fresh checkout, run `python3 setup_app.py`, then install Playwright for Python and its Chromium browser. Run `python3 -m unittest discover -s review/tests`. The test launches a loopback preview, uses synthetic records and blocks external browser requests. It covers pagination below the requested page size, last-record search, catalog pricing controls, provisional exports and number confirmation while typing.
 
 ## Production capacity and release
 

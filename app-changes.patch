@@ -48,7 +48,7 @@ index 4b6c912..4782051 100644
    },true);
    navigator.serviceWorker?.addEventListener('controllerchange',offerSaved);
 diff --git a/app.js b/app.js
-index b9804b4..a951429 100644
+index b9804b4..d9da959 100644
 --- a/app.js
 +++ b/app.js
 @@ -1363,7 +1363,7 @@ async function drain() {
@@ -196,7 +196,39 @@ index b9804b4..a951429 100644
  };
  const localizedGuide = g => (window.GSLocale?.language === 'es' && g.bodyEs) ? {...g,title:g.titleEs,body:g.bodyEs} : g;
  const allGuides = () => [...GUIDES.map(localizedGuide), ...vals(S.settings.guides || {}).map(g => ({...g, cat:'company', custom:true}))];
-@@ -4769,12 +4795,14 @@ VIEWS['field-parts'] = () => {
+@@ -4471,13 +4497,29 @@ async function prepareInvoiceReport(col, d, sending = false) {
+   if (ids.some(id => !photoSrc(id))) throw new Error('Some inspection photos could not load. Reconnect and try again.');
+   return j;
+ }
+-async function invoiceDocument(col, d) {
++function billingNumber(col, d) {
++  const path = col + '/' + d.id;
++  if (RAW[path]?.number) return RAW[path].number;
++  if (DB && (pendingDoc[path] || OUT[path]?.mode === 'set')) return '';
++  return d.number || '';
++}
++function billingCopy(col, record) {
++  const number = billingNumber(col, record) || (window.GSLocale?.text('Draft awaiting sync') || 'Draft awaiting sync');
++  return {...record, number};
++}
++function billingTitle(col, d) {
++  return (col === 'quotes' ? 'Quote ' : 'Invoice ') + (billingNumber(col, d) || '· Draft awaiting sync');
++}
++async function invoiceDocument(col, record) {
++  const d = billingCopy(col, record);
+   const j = await prepareInvoiceReport(col, d);
+   return wrapDoc(d.number, docBody(col, d) + (j ? '<div style="break-before:page;page-break-before:always"></div>' + gsReportDocument(reportBody(j)) : ''));
+ }
+ async function emailDoc(kind, id, to) {
+   if (outboundEmailBlocked()) throw new Error('Sending is locked for this test account.');
+-  const isJob = kind === 'report', d = isJob ? S.jobs[id] : S[kind][id];
++  const isJob = kind === 'report', record = isJob ? S.jobs[id] : S[kind][id];
++  if (!isJob && !billingNumber(kind, record)) throw new Error('Wait for the document number to sync before sending.');
++  const d = isJob ? record : billingCopy(kind, record);
+   const subject = isJob ? `Inspection report ${d.number} — ${ST().company}` : `${kind === 'quotes' ? 'Quote' : 'Invoice'} ${d.number} from ${ST().company}`;
+   if(!isJob&&canManagePortal())await loadPortalLink(d.customerId);
+   const onlineUrl=!isJob?portalUrl(cust(d.customerId)):'';
+@@ -4769,12 +4811,14 @@ VIEWS['field-parts'] = () => {
    if (!me) return `${pageHead('Truck stock', 'Pick your name on My day to manage your truck.')}<section class="panel"><div class="empty">${icon('local_shipping')}<p>Choose your name on My day first.</p><button class="btn primary" data-act="go" data-a="field">My day</button></div></section>`;
    const ps = vals(S.parts).filter(p => !q || [p.name, p.sku, p.category, p.brand, p.manufacturerPartNumber].join(' ').toLowerCase().includes(q)).sort(by('name'));
    const mine = ps.filter(p => truckQty(p, me) > 0), rest = ps.filter(p => !(truckQty(p, me) > 0));
@@ -213,7 +245,30 @@ index b9804b4..a951429 100644
  };
  
  /* =========================================================
-@@ -4911,7 +4939,13 @@ function renderModal(keep) {
+@@ -4889,7 +4933,21 @@ function renderModal(keep) {
+   const root = $('#modal-root');
+   if (!modalState) { root.innerHTML = ''; window.GSDialog?.release(); return; }
+   const ae = document.activeElement;
+-  if (keep && ae && root.contains(ae) && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return;
++  if (keep && ae && root.contains(ae) && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) {
++    // A confirmed invoice or quote number can arrive while the user is typing.
++    if (modalState.fn === docModal) {
++      const [col, id] = modalState.args, doc = S[col]?.[id];
++      const heading = root.querySelector('.modal-h h2');
++      if (doc && heading) {
++        const title = billingTitle(col, doc);
++        if (heading.textContent !== (window.GSLocale?.text(title) || title)) {
++          heading.textContent = title;
++          root.querySelector('[role="dialog"]').setAttribute('aria-label', title);
++        }
++      }
++    }
++    return;
++  }
+   const prev = root.querySelector('.modal-b')?.scrollTop || 0;
+   if (keep && modalState.form) return;
+   let m;
+@@ -4911,11 +4969,72 @@ function renderModal(keep) {
    window.GSDialog?.mount(root.querySelector('.modal'));
    window.GSJourney?.afterRender();
  }
@@ -228,7 +283,107 @@ index b9804b4..a951429 100644
  document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (document.getElementById('scanner')) { closeScanner(); return; } if (modalState) closeModal(); } });
  const opt = (v, l, sel, literal = false) => `<option value="${esc(v)}" ${(literal || S.customers[v] || S.sites[v] || S.techs[v] || S.jobs[v] || S.units[v]) ? 'translate="no"' : ''} ${String(sel ?? '') === String(v) ? 'selected' : ''}>${esc(literal ? l : tradeLabel(l))}</option>`;
  const fld = (label, inner, cls = '') => `<label class="fld ${cls}"><span>${label}</span>${inner}</label>`;
-@@ -6599,7 +6633,11 @@ const A = {
+ const inp = (name, val, attrs = '') => `<input class="in" name="${name}" value="${esc(val ?? '')}" ${attrs}>`;
++// Keep large customer and catalog selectors native and keyboard accessible without rendering every option.
++const pickerPageSize = 150;
++function pickerPage(state, selected) {
++  const q = state.query.trim().toLowerCase();
++  const rows = q ? state.rows.filter(row => state.searchText(row).toLowerCase().includes(q)) : state.rows;
++  state.page = Math.max(0, Math.min(state.page, Math.ceil(rows.length / pickerPageSize) - 1));
++  const start = state.page * pickerPageSize;
++  const visible = rows.slice(start, start + pickerPageSize);
++  const end = start + visible.length;
++  // Editing an existing record or filtering a list must preserve the form's submitted selection.
++  if (selected && !visible.some(row => row.id === selected)) {
++    const current = state.rows.find(row => row.id === selected);
++    if (current) visible.unshift(current);
++  }
++  const options = opt('', state.prompt, selected) + visible.map(row => opt(row.id, state.display(row), selected, true)).join('');
++  return {options, range:rows.length ? (start + 1) + '–' + end + ' / ' + rows.length : '0 / 0', first:start === 0, last:end >= rows.length};
++}
++function recordSelect(key, rows, {label, prompt, attrs, selected = '', searchLabel, searchText, display = row => row.name, scope = '', compact = false}) {
++  const id = 'record-select-' + key;
++  const field = options => `<select class="in" id="${id}" ${attrs} aria-label="${esc(label)}">${options}</select>`;
++  if (rows.length <= pickerPageSize) {
++    const select = field(opt('', prompt, selected) + rows.map(row => opt(row.id, display(row), selected, true)).join(''));
++    return compact ? select : fld(label, select);
++  }
++  const pickers = modalState.recordPickers ||= {};
++  const previous = pickers[key];
++  const state = pickers[key] = {rows, display, searchText, prompt, scope,
++    query:previous?.scope === scope ? previous.query : '', page:previous?.scope === scope ? previous.page : 0};
++  const batch = pickerPage(state, selected);
++  return `<div class="fld" data-record-picker="${key}">
++    <label for="${id}">${esc(label)}</label>
++    <input type="search" class="in" data-inp="recordQuery" aria-label="${esc(searchLabel)}" placeholder="${esc(searchLabel)}" value="${esc(state.query)}">
++    ${field(batch.options)}
++    <div class="row"><button type="button" class="btn sm" data-record-step="-1" aria-label="Previous results" ${batch.first ? 'disabled' : ''}>${icon('chevron_left')}</button>
++    <span class="small num" data-record-range aria-live="polite">${batch.range}</span>
++    <button type="button" class="btn sm" data-record-step="1" aria-label="Next results" ${batch.last ? 'disabled' : ''}>${icon('chevron_right')}</button></div></div>`;
++}
++function updateRecordPicker(control, step) {
++  const box = control.closest('[data-record-picker]');
++  const state = modalState?.recordPickers?.[box?.dataset.recordPicker];
++  if (!state) return;
++  if (step) state.page += step;
++  else { state.query = control.value; state.page = 0; }
++  const select = box.querySelector('select');
++  const batch = pickerPage(state, select.value);
++  select.innerHTML = batch.options;
++  box.querySelector('[data-record-range]').textContent = batch.range;
++  box.querySelector('[data-record-step="-1"]').disabled = batch.first;
++  box.querySelector('[data-record-step="1"]').disabled = batch.last;
++}
++document.addEventListener('click', event => {
++  const button = event.target.closest('[data-record-step]');
++  if (button) updateRecordPicker(button, Number(button.dataset.recordStep));
++});
++const customerSearchText = row => [row.name, row.number, row.email, row.invoiceEmail, row.phone].filter(Boolean).join(' ');
+ const cancelBtn = `<button type="button" class="btn" data-act="closeModal">Cancel</button>`;
+ 
+ const CONTACT_ROLES = {primary:'Primary', secondary:'Secondary'};
+@@ -5173,8 +5292,8 @@ function jobModal(id, preset = {}) {
+   return {title: id ? 'Edit job ' + (j.number || '') : 'New job', form:'job', wide:true, body:`<input type="hidden" name="id" value="${esc(id || '')}">
+     ${!cs.length ? `<div class="banner">${icon('info')}<div class="grow small">Add a customer first.</div><button type="button" class="btn sm primary" data-act="editCustomer">New customer</button></div>` : ''}
+     <div class="form">
+-    ${fld('Customer', `<select class="in" name="customerId" required data-chg="jobCust"><option value="">Choose customer…</option>${cs.map(c => opt(c.id, c.name, custId)).join('')}</select>`)}
+-    ${fld('Site', `<select class="in" name="siteId" required data-chg="jobSite"><option value="">${custId ? 'Choose site…' : 'Choose a customer first'}</option>${ss.map(s => opt(s.id, s.name + ' — ' + s.address, siteId)).join('')}</select>`)}
++    ${recordSelect('job-customer', cs, {label:'Customer', prompt:'Choose customer…', attrs:'name="customerId" required data-chg="jobCust"', selected:custId, searchLabel:'Search customers', searchText:customerSearchText})}
++    ${recordSelect('job-site', ss, {label:'Site', prompt:custId ? 'Choose site…' : 'Choose a customer first', attrs:'name="siteId" required data-chg="jobSite"', scope:custId, selected:siteId, searchLabel:'Search sites', searchText:s => [s.name, s.address].join(' '), display:s => s.name + ' — ' + s.address})}
+     ${isDone(j)?'':window.GSOperations?.metaFields(j)||''}
+     ${fld('Customer-facing scope of work', `<textarea class="in" name="publicScope" maxlength="2000" ${isDone(j)?'disabled':''}>${esc(j.publicScope||'')}</textarea>`,'full')}
+     ${fld('Job type', `<select class="in" name="type" data-chg="jobType">${JOB_TYPES.map(t => opt(t, t, type)).join('')}</select>`)}
+@@ -5431,16 +5550,16 @@ function docModal(col, id) {
+   const d = S[col][id]; if (!d) return null;
+   const isQ = col === 'quotes', T = docTotals(d), lockedDoc = docLocked(col, d), dis = lockedDoc || !can('billingDocs') ? 'disabled' : '';
+   const st = isQ ? [['draft','Draft'],['sent','Sent'],['approved','Approved'],['declined','Declined']] : [['draft','Draft'],['sent','Sent'],['paid','Paid'],['void','Void']];
+-  return {title:(isQ ? 'Quote ' : 'Invoice ') + d.number, wide:true, body:`
++  return {title:billingTitle(col, d), wide:true, body:`
+     <div class="row between"><div><h2>${cust(d.customerId)?.name ? recordText(cust(d.customerId)?.name) : 'No customer'}</h2><p class="small muted"><!--gs-record-->${esc(site(d.siteId)?.name || '')}<!--/gs-record--> <!--gs-record-->${esc(site(d.siteId)?.address || '')}<!--/gs-record--></p><p class="small">${icon('mail')} ${billEmail(cust(d.customerId)) ? esc(billEmail(cust(d.customerId))) : `<span class="muted">No invoice email on file.</span> ${d.customerId ? `<button class="btn sm ghost" data-act="editCustomer" data-a="${d.customerId}">Add one</button>` : ''}`}${d.sentAt ? ' · ' + pill('Sent ' + fmtShort(dayOf(d.sentAt)), 'ok') : ''}${d.approvedOnline ? ' · ' + pill((d.status === 'approved' ? 'Approved online by ' : 'Declined online by ') + (d.approvedBy || 'customer'), d.status === 'approved' ? 'ok' : 'bad') : ''}</p></div><div class="chips">${st.map(([k, l]) => `<button class="chip" data-act="docStatus" data-a="${k}" aria-pressed="${d.status === k}">${l}</button>`).join('')}</div></div>
+     ${relatedWorkPanel(col, d)}
+     ${!isQ ? window.GSQboSandbox?.button(d) || '' : ''}
+     ${!isQ && d.quotedPricing ? '<p class="small muted">Prices and tax copied from the approved quote at scheduling. Logged labor and parts are already covered; add only agreed extras as separate lines.</p>' : ''}
+-    ${!d.customerId ? fld('Customer', `<select class="in" data-chg="docCust"><option value="">Choose…</option>${vals(S.customers).sort(by('name')).map(c => opt(c.id, c.name)).join('')}</select>`) : ''}
++    ${!d.customerId ? recordSelect('document-customer', vals(S.customers).sort(by('name')), {label:'Customer', prompt:'Choose…', attrs:'data-chg="docCust"', searchLabel:'Search customers', searchText:customerSearchText}) : ''}
+     ${lockedDoc ? `<div class="banner" data-tone="neutral">${icon('lock')}<div class="grow small"><b>${isQ ? 'This quote has been ' + d.status + '.' : d.status === 'paid' ? 'Paid — locked.' : 'Void — locked.'}</b> To change it, set the status back to ${isQ ? 'Sent' : 'Sent'} first.</div></div>` : ''}
+     <fieldset class="lockset" ${dis}><section class="panel"><div class="tbl-wrap"><table class="tbl" id="lines"><thead><tr><th style="min-width:240px">${esc(d.opsDocument?.description||'Description')}</th><th class="r" style="width:90px">${esc(d.opsDocument?.quantity||'Qty')}</th><th class="r" style="width:120px">${esc(d.opsDocument?.rate||'Price')}</th><th class="r" style="width:110px">${esc(d.opsDocument?.amount||'Amount')}</th><th style="width:44px"></th></tr></thead><tbody>
+       ${(d.lines || []).map((l, i) => `<tr><td data-label="${esc(d.opsDocument?.description||window.GSLocale?.text('Description')||'Description')}"><input class="in" data-line="${i}" data-f="desc" value="${esc(l.desc)}" aria-label="Description">${d.opsDocument?.itemCode?`<label class="fld small"><span>Item code</span><input class="in" maxlength="100" data-line="${i}" data-f="itemCode" value="${esc(l.itemCode??l.manufacturerPartNumber??'')}"></label>`:''}</td><td data-label="${esc(d.opsDocument?.quantity||window.GSLocale?.text('Quantity')||'Quantity')}"><input class="in" style="text-align:right" type="number" step="0.25" data-line="${i}" data-f="qty" value="${esc(l.qty)}" aria-label="Quantity"></td><td data-label="${esc(d.opsDocument?.rate||window.GSLocale?.text('Price')||'Price')}"><input class="in" style="text-align:right" type="number" step="0.01" data-line="${i}" data-f="price" value="${esc(l.price)}" aria-label="Price"></td><td data-label="${esc(d.opsDocument?.amount||window.GSLocale?.text('Amount')||'Amount')}" class="r num" data-amt="${i}">${money(num(l.qty) * num(l.price))}</td><td><button class="btn sm ghost" data-act="delLine" data-a="${i}" aria-label="Remove line">${icon('close')}</button></td></tr>`).join('')}
+-    </tbody></table></div><div class="panel-b row between"><div class="row">${window.GSMigrate?.servicePicker(d)||''}<button class="btn sm" data-act="addLine">${icon('add')}Line</button>${vals(S.parts).length ? `<select class="in" style="width:auto;min-height:32px;padding:4px 8px" data-chg="addPartLine" aria-label="Add part from catalog"><option value="">+ From parts catalog…</option>${vals(S.parts).sort(by('name')).map(p => opt(p.id, p.name + ' — ' + money(partPrice(p,d.customerId)))).join('')}</select>` : ''}</div>
++    </tbody></table></div><div class="panel-b row between"><div class="row">${window.GSMigrate?.servicePicker(d)||''}<button class="btn sm" data-act="addLine">${icon('add')}Line</button>${vals(S.parts).length ? recordSelect('document-part', vals(S.parts).sort(by('name')), {label:'Add part from catalog', prompt:'+ From parts catalog…', attrs:'style="width:auto;max-width:100%;min-height:32px;padding:4px 8px" data-chg="addPartLine"', compact:true, searchLabel:'Search parts', searchText:p => [p.name, p.sku, p.manufacturerPartNumber, p.brand, p.category].join(' '), display:p => p.name + ' — ' + money(partPrice(p,d.customerId))}) : ''}</div>
+       <div class="stack" style="gap:2px;text-align:right;min-width:200px"><div class="row between"><span class="muted">Subtotal</span><span class="num" id="t-sub">${money(T.sub)}</span></div><div class="row between"><span class="muted">Tax <input class="in" type="number" step="0.01" data-inp="docTax" value="${esc(d.taxRate)}" style="width:72px;min-height:30px;padding:3px 6px;display:inline-block" aria-label="Tax rate"> %</span><span class="num" id="t-tax">${money(T.tax)}</span></div><div class="row between"><b>Total</b><b class="num" id="t-total" style="font-size:18px">${money(T.total)}</b></div></div></div></section>
+     </fieldset>${!isQ ? invPayHtml(d) : ''}<fieldset class="lockset" ${dis}><div class="form">${!isQ ? fld('Due date', `<input class="in" type="date" data-inp="docField" data-a="dueDate" value="${esc(d.dueDate || '')}">`) : fld('Valid until', `<input class="in" type="date" data-inp="docField" data-a="validUntil" value="${esc(d.validUntil || '')}">`)}${fld('PO number', `<input class="in" data-inp="docField" data-a="po" value="${esc(d.po || '')}">`)}${fld('Notes to customer', `<textarea class="in" rows="2" data-inp="docField" data-a="notes">${esc(d.notes || '')}</textarea>`, 'full')}</div>
+     </fieldset><p class="tiny muted">Labor and trip charges are not taxed by default.${isQ ? '' : ' Record checks, transfers and card payments you ran yourself with Record payment; the invoice is marked paid when the balance reaches zero.'}</p>`,
+@@ -5472,7 +5591,8 @@ function attachmentEmail(to, subject, body) {
+     + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+ }
+ function sendModal(col, id) {
+-  const d = S[col][id]; if (!d) return null;
++  const record = S[col][id]; if (!record) return null;
++  const d = billingCopy(col, record);
+   if (outboundEmailBlocked()) return {title:'Sending locked', body:outboundLockNotice(), foot:`<button class="btn" data-act="downloadDoc">Download</button><button class="btn" data-act="printDoc">Print / PDF</button><button class="btn primary" data-act="openDoc" data-a="${col}" data-b="${id}">Back</button>`};
+   const c = cust(d.customerId), to = billEmail(c), isQ = col === 'quotes';
+   const kind = isQ ? 'quote' : 'invoice';
+@@ -6599,7 +6719,11 @@ const A = {
    brandLogoOff: () => setBrand({logo:''}),
    dispatchCheckMore: () => { UI.dispatchCheckLimit = (UI.dispatchCheckLimit || 4) + 8; render(); },
    dispatchCheckLess: () => { UI.dispatchCheckLimit = 4; render(); },
@@ -241,7 +396,7 @@ index b9804b4..a951429 100644
    deleteGuide: id => { if (!need('guides')) return; const g = {...(S.settings.guides || {})}; delete g[id]; S.settings.guides = g; saveSettings(); closeModal(); render(); toast('Guide deleted'); },
    printManual: () => printHtml(wrapDoc('Field reference manual', fieldManualBody())),
    downloadManual: () => { const body = fieldManualBody(); offerDownload('field-reference-manual.html', wrapDoc('Field reference manual', body)); },
-@@ -6951,8 +6989,8 @@ const A = {
+@@ -6951,10 +7075,14 @@ const A = {
    newDoc: col => { const isQ = col === 'quotes'; const d = put(col, {number:nextNumber(col, isQ ? 'Q-' : 'INV-', isQ ? 2001 : 5001), status:'draft', taxRate:ST().taxRate, lines:[{desc:'', qty:1, price:0}], ...(isQ ? {validUntil:addDays(todayISO(), 30)} : {dueDate:addDays(todayISO(), num(ST().terms))})}); openModal(docModal, col, d.id); },
    openDoc: (col, id) => openModal(docModal, col, id),
    prepareFollowUp: () => { const [col,id]=modalState.args; if (need('billingDocs')) openModal(followUpModal,col,id); },
@@ -250,10 +405,65 @@ index b9804b4..a951429 100644
 +  stockFilter: key => { UI.stockFilter=key==='low'?'low':'all'; if (UI.listMax) delete UI.listMax.inventory; render(); },
 +  resetStockSearch: () => { UI.invQuery=''; UI.stockFilter='all'; if (UI.listMax) delete UI.listMax.inventory; render(); },
    exportReorder: () => { if (!need('inventory')) return; const rows=window.GSWorkflow.reorderRows(vals(S.parts)); if (!rows.length) return toast('No parts are below their minimum stock level.'); csvOut('stock-reorder-'+todayISO()+'.csv', [['Part','SKU','Company stock','Minimum','Suggested quantity','Unit cost (if known)','Estimated cost (if known)'], ...rows.map(r=>[r.name,r.sku,r.onHand,r.minimum,r.orderQty,r.unitCost ?? '',r.estimatedCost ?? ''])]); },
-   sendDoc: () => { const [col, id] = modalState.args; openModal(sendModal, col, id); },
+-  sendDoc: () => { const [col, id] = modalState.args; openModal(sendModal, col, id); },
++  sendDoc: () => {
++    const [col, id] = modalState.args;
++    if (!billingNumber(col, S[col][id])) return toast('Wait for the document number to sync before sending.');
++    openModal(sendModal, col, id);
++  },
    markSent: () => { const [col, id] = modalState.args; const d = clone(S[col][id]); if (d.status === 'draft') d.status = 'sent'; d.sentAt = new Date().toISOString(); d.sentTo = billEmail(cust(d.customerId)); put(col, d); openModal(docModal, col, id); toast('Marked as sent'); },
-@@ -7342,9 +7380,13 @@ function refreshScope(f, over, keepUnits, changed) {
+   docStatus: s => { if (s === 'paid' && !need('recordPayments')) return; if (s !== 'paid' && !need('billingDocs')) return; const [col, id] = modalState.args; const d = clone(S[col][id]); d.status = s; if (s === 'sent') d.sentAt = new Date().toISOString(); if (s === 'paid') d.paidAt = new Date().toISOString(); if (col === 'quotes' && (s === 'declined')) markDefs(d, 'open'); put(col, d); },
+   addLine: () => { const [col, id] = modalState.args; const d = clone(S[col][id]); (d.lines ||= []).push({desc:'', qty:1, price:0}); put(col, d); },
+@@ -6962,7 +7090,12 @@ const A = {
+   deleteDoc: () => { const [col, id] = modalState.args; const d = S[col][id];
+     openModal(() => ({title:'Delete ' + d.number + '?', body:'<p>This can’t be undone.</p>', foot:`<button class="btn" data-act="openDoc" data-a="${col}" data-b="${id}">Keep</button><button class="btn danger" data-act="confirmDeleteDoc" data-a="${col}" data-b="${id}">Delete</button>`})); },
+   confirmDeleteDoc: (col, id) => { const d = S[col][id]; if (col === 'quotes') markDefs(d, 'open'); if (col === 'invoices' && !d.warrantyCase && d.jobId && S.jobs[d.jobId]?.status === 'invoiced' && (!S.jobs[d.jobId].invoiceId || S.jobs[d.jobId].invoiceId===id)) mutateJob(d.jobId, j => { j.status = 'completed'; delete j.invoiceId; }); remove(col, id); closeModal(); },
+-  downloadDoc: async () => { const [col, id] = modalState.args; const d = S[col][id]; try { offerDownload(documentFilename(d.number + ' ' + (cust(d.customerId)?.name || '')), await invoiceDocument(col, d)); } catch (e) { toast(e.message); } },
++  downloadDoc: async () => {
++    const [col, id] = modalState.args;
++    const record = S[col][id], d = billingCopy(col, record);
++    try { await offerDownload(documentFilename(d.number + ' ' + (cust(d.customerId)?.name || '')), await invoiceDocument(col, record)); }
++    catch (e) { toast(e.message); }
++  },
+   quoteJobDefs: id => {
+     const job = S.jobs[id];
+     if (!job || !isDone(job) || !can('billingDocs')) return;
+@@ -7321,8 +7454,28 @@ const C = {
+       toast(stillHere()?'Photo saved with this deficiency draft.':'Photo kept with the original deficiency draft.');
+     }catch(_){toast('That photo could not be saved. Check storage and try again.');}
+   },
+-  docCust: el => { const [col, id] = modalState.args; const d = clone(S[col][id]); d.customerId = el.value; d.siteId = sitesOf(el.value)[0]?.id || ''; put(col, d); },
+-  addPartLine: el => { const p = S.parts[el.value]; if (!p) return; const [col, id] = modalState.args; const d = clone(S[col][id]); const pn=p.manufacturerPartNumber||p.sku||''; (d.lines ||= []).push({desc:p.name+(pn&&!p.name.includes(pn)?' · P/N '+pn:''), qty:1, price:partPrice(p, d.customerId),partId:p.id,referenceId:p.referenceId||'',manufacturerPartNumber:pn,brand:p.brand||''}); put(col, d); },
++  docCust: el => {
++    const [col, id] = modalState.args;
++    const d = clone(S[col][id]);
++    d.customerId = el.value;
++    d.siteId = sitesOf(el.value)[0]?.id || '';
++    put(col, d);
++    renderModal();
++    $('#lines [data-f="desc"]')?.focus();
++  },
++  addPartLine: el => {
++    const p = S.parts[el.value];
++    if (!p) return;
++    const [col, id] = modalState.args;
++    const d = clone(S[col][id]);
++    const pn = p.manufacturerPartNumber || p.sku || '';
++    (d.lines ||= []).push({desc:p.name + (pn && !p.name.includes(pn) ? ' · P/N ' + pn : ''),
++      qty:1, price:partPrice(p, d.customerId), partId:p.id, referenceId:p.referenceId || '',
++      manufacturerPartNumber:pn, brand:p.brand || ''});
++    put(col, d);
++    renderModal();
++    $('#lines [data-line="' + (d.lines.length - 1) + '"][data-f="qty"]')?.focus();
++  },
+   importData: el => { const f = el.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = async () => { try { const d = JSON.parse(r.result); if (d.app !== 'Gold Standard') throw new Error('This file isn’t a Gold Standard backup.'); if (d.schemaVersion !== 3) throw new Error('This backup is from an older version and can’t be imported automatically.'); const n = await importRecords(d); toast(n + ' records imported'); } catch (e) { toast(e.message || 'Import failed'); } el.value = ''; }; r.readAsText(f); },
+ };
+ function refreshScope(f, over, keepUnits, changed) {
+@@ -7340,11 +7493,16 @@ function refreshScope(f, over, keepUnits, changed) {
+ }
+ /* Input handlers (no re-render while typing) */
  const I = {
++  recordQuery: input => updateRecordPicker(input, 0),
    jobQuery: el => { UI.jobQuery = el.value; softRender(); },
    custQuery: el => { UI.custQuery = el.value; if (UI.listMax) delete UI.listMax.officeEquipment; softRender(); },
 -  truckQuery: el => { UI.truckQuery=el.value; softRender(); },
@@ -496,6 +706,27 @@ index 4b6c912..4782051 100644
      }
    },true);
    navigator.serviceWorker?.addEventListener('controllerchange',offerSaved);
+diff --git a/locale-es.js b/locale-es.js
+index a4dda2f..d8cfa41 100644
+--- a/locale-es.js
++++ b/locale-es.js
+@@ -1,5 +1,7 @@
+ /* Spanish display messages. Numbered slots preserve runtime values. */
+ window.GSSpanish = Object.freeze({
++ "Wait for the document number to sync before sending.": "Espere a que se sincronice el número del documento antes de enviarlo.",
++ "Draft awaiting sync": "Borrador pendiente de sincronización",
+  "Quote follow-up": "Seguimiento de cotización",
+  "Draft follow-up": "Preparar seguimiento",
+  "Message copied.": "Mensaje copiado.",
+@@ -4260,7 +4262,7 @@ window.GSSpanish = Object.freeze({
+  "Search records": "Registros de búsqueda",
+  "Search results · all dates": "Resultados de búsqueda · todas las fechas",
+  "Search review items": "Buscar artículos de revisión",
+- "Search sites": "Sitios de búsqueda",
++ "Search sites": "Buscar ubicaciones",
+  "Secondary": "Secundaria",
+  "Secondary buttons": "Botones secundarios",
+  "Secret keys for payments and email are kept on the server, never in the app.": "Las claves secretas para los pagos y el correo electrónico se guardan en el servidor, nunca en la aplicación.",
 diff --git a/startup-rescue.js b/startup-rescue.js
 index 52d13dd..2b54b3d 100644
 --- a/startup-rescue.js
